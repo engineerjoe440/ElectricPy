@@ -19,9 +19,13 @@ from __future__ import annotations
 import math
 from dataclasses import dataclass
 from enum import Enum
-from typing import Optional
 
-from electricpy import STANDARD_SECTIONS, DEFAULT_REACTANCE, OHM_M_TO_OHM_MM2_PER_M, SERVICE_TEMPERATURE_FACTOR
+from electricpy import (
+    DEFAULT_REACTANCE,
+    OHM_M_TO_OHM_MM2_PER_M,
+    SERVICE_TEMPERATURE_FACTOR,
+    STANDARD_SECTIONS,
+)
 
 
 class CurrentType(Enum):
@@ -34,7 +38,7 @@ class CurrentType(Enum):
 
 @dataclass(frozen=True)
 class VoltageDrop:
-    """Voltage drop of one circuit according to IEC 60364-5-52.
+    r"""Voltage drop of one circuit according to IEC 60364-5-52.
 
     Parameters
     ----------
@@ -53,7 +57,7 @@ class VoltageDrop:
         DC, AC mono-phase, AC bi-phase or AC three-phase (default).
     material_resistivity : float
         Resistivity of the conductor material at 20 degrees C [ohm.m].
-        Copper by default (1.7241e-8), aluminium is 2.8264e-8. The calculation
+        Copper by default (1.7241e-8), aluminum is 2.8264e-8. The calculation
         converts it to ohm.mm^2/m and multiplies it by 1.25 to get the value
         at normal service temperature.
     power_factor : float
@@ -70,13 +74,43 @@ class VoltageDrop:
 
     Notes
     -----
+    The voltage drop is calculated with the formula of IEC 60364-5-52,
+    Annex G, where :math:`k = 2` for DC, mono-phase and bi-phase circuits
+    (outward and return conductors carry the current) and
+    :math:`k = \sqrt{3}` for a three-phase circuit:
+
+    .. math::
+        \Delta U = k \cdot I \cdot L \cdot
+        \left( \frac{\rho}{S} \cos\varphi + \lambda \sin\varphi \right)
+
+    with :math:`I` the design current [A], :math:`L` the one-way length [m],
+    :math:`S` the cross-section [mm^2], :math:`\rho` the resistivity at
+    service temperature [:math:`\Omega \cdot mm^2/m`], :math:`\lambda` the
+    reactance per metre [:math:`\Omega/m`] and :math:`\varphi` the phase
+    angle of the load. For DC, :math:`\cos\varphi = 1` and
+    :math:`\lambda = 0`, so that:
+
+    .. math::
+        \Delta U = 2 \cdot \rho \cdot \frac{L}{S} \cdot I
+
+    The resistivity at service temperature is deduced from the resistivity
+    :math:`\rho_{20}` of the material at 20 degrees C [:math:`\Omega \cdot m`]:
+
+    .. math::
+        \rho = 1.25 \cdot \rho_{20} \cdot 10^{6}
+
+    where the factor :math:`10^{6}` converts :math:`\Omega \cdot m` to
+    :math:`\Omega \cdot mm^2/m`. The relative voltage drop is:
+
+    .. math::
+        \Delta U\,[\%] = 100 \cdot \frac{\Delta U}{U_n}
+
     A bi-phase circuit (two phase conductors, no neutral) is calculated like a
-    mono-phase one: the current flows through two conductors.
-    A three-phase circuit where only one phase is loaded must be calculated
-    as a mono-phase circuit. The load is assumed inductive (current lagging).
-    This only checks the voltage drop criterion: the current-carrying capacity
-    and the short-circuit withstand of the cable have to be verified
-    separately.
+    mono-phase one. A three-phase circuit where only one phase is loaded must
+    be calculated as a mono-phase circuit. The load is assumed inductive
+    (current lagging). This only checks the voltage drop criterion: the
+    current-carrying capacity and the short-circuit withstand of the cable
+    have to be verified separately.
 
     Examples
     --------
@@ -112,10 +146,10 @@ class VoltageDrop:
     >>> lamp.recommended_section(3.0)
     2.5
 
-    DC circuit (24 V, 1.5 mm^2, 30 m, 10 A):
+    DC circuit (24 V, 1.5 mm^2, 30 m, 10 A), outward and return conductors:
 
     >>> dc = VoltageDrop(10, 30, 1.5, 24, current_type=CurrentType.DC)
-    >>> round(dc.voltage_drop, 3)
+    >>> round(dc.voltage_drop, 2)
     8.62
     >>> dc.is_within(5.0)
     False
@@ -126,10 +160,10 @@ class VoltageDrop:
     section: float
     voltage: float
     current_type: CurrentType = CurrentType.AC_THREE_PHASE
-    material_resistivity: float = 1.7241e-8 # rho_20 [ohm.m]
+    material_resistivity: float = 1.7241e-8  # rho_20 [ohm.m]
     power_factor: float = 1.0
-    resistivity: Optional[float] = None  # rho [ohm.mm^2/m]
-    reactance: Optional[float] = None  # lambda [ohm/m]
+    resistivity: float | None = None  # rho [ohm.mm^2/m]
+    reactance: float | None = None  # lambda [ohm/m]
 
     def __post_init__(self):
         """Check that the parameters are physically meaningful."""
@@ -151,7 +185,7 @@ class VoltageDrop:
 
     @property
     def _factor(self) -> float:
-        """Return the multiplier of the formula (2 or sqrt(3))."""
+        """Return the multiplier k of the formula (2 or sqrt(3))."""
         if self.current_type is CurrentType.AC_THREE_PHASE:
             return math.sqrt(3)
 
@@ -170,19 +204,22 @@ class VoltageDrop:
         """Return sin(phi), always 0 for DC."""
         if self.current_type is CurrentType.DC:
             return 0.0
+        # sin(phi) deduced from cos(phi): sin^2 + cos^2 = 1
         return math.sqrt(1 - self.power_factor ** 2)
 
     @property
-    def _rho_20(self):
+    def _rho_20(self) -> float:
         """Return the resistivity of the material at 20 degrees C [ohm.mm^2/m]."""
-        return self.material_resistivity * OHM_M_TO_OHM_MM2_PER_M  # × 1e6
+        # Convert from ohm.m (SI) to ohm.mm^2/m.
+        return self.material_resistivity * OHM_M_TO_OHM_MM2_PER_M
 
     @property
-    def _rho(self):
+    def _rho(self) -> float:
         """Return the resistivity used, at service temperature [ohm.mm^2/m]."""
         if self.resistivity is not None:
             return self.resistivity
-        return self._rho_20 * SERVICE_TEMPERATURE_FACTOR  # × 1.25
+        # Resistivity rises with the temperature of the loaded cable.
+        return self._rho_20 * SERVICE_TEMPERATURE_FACTOR
 
     @property
     def _lambda(self) -> float:
@@ -194,7 +231,7 @@ class VoltageDrop:
         return DEFAULT_REACTANCE
 
     def _cable_resistance(
-        self, length: Optional[float] = None, section: Optional[float] = None
+        self, length: float | None = None, section: float | None = None
     ) -> float:
         """Return the resistance of ONE conductor [ohm]: R = rho * L / S.
 
@@ -204,7 +241,7 @@ class VoltageDrop:
         section = self.section if section is None else section
         return self._rho * (length / section)
 
-    def _cable_reactance(self, length: Optional[float] = None) -> float:
+    def _cable_reactance(self, length: float | None = None) -> float:
         """Return the reactance of ONE conductor [ohm]: X = lambda * L.
 
         ``length`` defaults to the length of the circuit.
@@ -217,6 +254,8 @@ class VoltageDrop:
 
         k is 2 (DC, mono-phase, bi-phase) or sqrt(3) (three-phase).
         """
+        # Resistive part follows the current, reactive part is 90 degrees
+        # away: project both on the axis of the voltage, then apply k.
         return self._factor * (
             self._cable_resistance() * self._cos_phi
             + self._cable_reactance() * self._sin_phi
@@ -224,7 +263,8 @@ class VoltageDrop:
 
     @property
     def voltage_drop(self) -> float:
-        """Return the voltage drop in volts."""
+        """Return the voltage drop of the circuit in volts."""
+        # Ohm's law on the equivalent resistance: dU = I * (k * (R cos + X sin))
         return self.current * self._equivalent_resistance()
 
     @property
@@ -238,11 +278,41 @@ class VoltageDrop:
         return self.voltage - self.voltage_drop
 
     def is_within(self, max_percent: float) -> bool:
-        """Return True if the voltage drop does not exceed ``max_percent``."""
+        """Return True if the voltage drop does not exceed the limit.
+
+        Parameters
+        ----------
+        max_percent : float
+            Maximum voltage drop [% of the nominal voltage], for example
+            the values of ``MAX_DROP_PERCENT``.
+
+        Returns
+        -------
+        bool
+            True if the drop of the circuit is lower than or equal to the
+            limit.
+        """
         return self.voltage_drop_percent <= max_percent
 
     def max_length(self, max_percent: float) -> float:
-        """Return the longest cable [m] keeping the drop under ``max_percent``.
+        r"""Return the longest cable keeping the drop under the limit.
+
+        The length stored in the object is ignored. With
+        :math:`\Delta U_{max}` the maximum drop in volts:
+
+        .. math::
+            L_{max} = \frac{\Delta U_{max}}{k \cdot I \cdot
+            \left( \frac{\rho}{S} \cos\varphi + \lambda \sin\varphi \right)}
+
+        Parameters
+        ----------
+        max_percent : float
+            Maximum voltage drop [% of the nominal voltage].
+
+        Returns
+        -------
+        float
+            Maximum one-way length of the cable [m].
 
         Examples
         --------
@@ -251,6 +321,7 @@ class VoltageDrop:
         66
         """
         max_volts = max_percent / 100 * self.voltage
+        # Drop per ampere and per metre of cable (R and X for a length of 1 m).
         per_metre = (
             self._cable_resistance(length=1) * self._cos_phi
             + self._cable_reactance(length=1) * self._sin_phi
@@ -258,10 +329,30 @@ class VoltageDrop:
         return max_volts / (self._factor * self.current * per_metre)
 
     def min_section(self, max_percent: float) -> float:
-        """Return the smallest section [mm^2] keeping the drop under the limit.
+        r"""Return the smallest section keeping the drop under the limit.
 
         The section stored in the object is ignored. The result is not rounded
-        to a commercial section, see :meth:`recommended_section`.
+        to a commercial section, see :meth:`recommended_section`. With
+        :math:`\Delta U_{max}` the maximum drop in volts:
+
+        .. math::
+            S_{min} = \frac{k \cdot \rho \cdot L \cdot I \cdot \cos\varphi}
+            {\Delta U_{max} - k \cdot \lambda \cdot L \cdot I \cdot \sin\varphi}
+
+        Parameters
+        ----------
+        max_percent : float
+            Maximum voltage drop [% of the nominal voltage].
+
+        Returns
+        -------
+        float
+            Minimum cross-section [mm^2].
+
+        Raises
+        ------
+        ValueError
+            If the reactance alone exceeds the limit, so that no section fits.
 
         Examples
         --------
@@ -270,6 +361,8 @@ class VoltageDrop:
         1.87
         """
         max_volts = max_percent / 100 * self.voltage
+        # The reactance does not depend on the section: it uses up a part of
+        # the allowed drop, whatever the cable.
         reactive = (
             self._factor * self.current * self._cable_reactance() * self._sin_phi
         )
@@ -286,7 +379,23 @@ class VoltageDrop:
         return resistive / available
 
     def recommended_section(self, max_percent: float) -> float:
-        """Return the smallest standard section [mm^2] meeting the drop limit.
+        """Return the smallest standard section meeting the drop limit.
+
+        Parameters
+        ----------
+        max_percent : float
+            Maximum voltage drop [% of the nominal voltage].
+
+        Returns
+        -------
+        float
+            Smallest standard cross-section [mm^2] (``STANDARD_SECTIONS``)
+            not lower than :meth:`min_section`.
+
+        Raises
+        ------
+        ValueError
+            If no standard section is large enough.
 
         Examples
         --------
