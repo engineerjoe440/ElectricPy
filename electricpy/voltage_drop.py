@@ -21,23 +21,7 @@ from dataclasses import dataclass
 from enum import Enum
 from typing import Optional
 
-from electricpy import STANDARD_SECTIONS, DEFAULT_REACTANCE
-
-# Maximum voltage drop [%] between the origin of the installation and any
-# load point (IEC 60364-5-52, table G.52.1).
-MAX_DROP_PERCENT = {
-    "public_lighting": 3.0,
-    "public_other": 5.0,
-    "private_lighting": 6.0,
-    "private_other": 8.0,
-}
-
-# 1 ohm.m = 1 ohm.m^2/m = 1e6 ohm.mm^2/m
-OHM_M_TO_OHM_MM2_PER_M = 1e6
-
-# Ratio between the resistivity at normal service temperature and the
-# resistivity at 20 degrees C (IEC 60364-5-52, Annex G).
-SERVICE_TEMPERATURE_FACTOR = 1.25
+from electricpy import STANDARD_SECTIONS, DEFAULT_REACTANCE, OHM_M_TO_OHM_MM2_PER_M, SERVICE_TEMPERATURE_FACTOR
 
 
 class CurrentType(Enum):
