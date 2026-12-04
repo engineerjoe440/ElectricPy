@@ -1,3 +1,5 @@
+"""Tests for passive electrical components."""
+
 import pytest
 
 from electricpy import passive
@@ -64,3 +66,32 @@ def test_inductorenergy_matches_formula() -> None:
     current = 12.0
     expected = 0.5 * inductance * current * current
     assert passive.inductorenergy(inductance, current) == pytest.approx(expected, rel=1e-12)
+
+
+@pytest.mark.parametrize("rms, energy", [(False, 0.0005), (True, 0.001)])
+@pytest.mark.parametrize("return_energy", [False, True])
+def test_timedischarge_initial_voltage_below_limit(
+    rms: bool, energy: float, return_energy: bool
+) -> None:
+    """A capacitor already below the limit needs no discharge time."""
+    result = passive.timedischarge(
+        1.0, 2.0, 1e-3, 1.0, RMS=rms, Eremain=return_energy
+    )
+    expected = (0.0, energy) if return_energy else 0.0
+    assert result == pytest.approx(expected)
+
+
+@pytest.mark.parametrize(
+    "initial, minimum, rms, time, energy",
+    [(5.0, 5.0, False, 0.0, 12.5),
+     (5.0, 3.0, False, 8.0, 4.5),
+     (2.0, 2.5, True, 0.75, 3.25)],
+)
+def test_timedischarge_threshold_and_normal_discharge(
+    initial: float, minimum: float, rms: bool, time: float, energy: float
+) -> None:
+    """Preserve the threshold and constant-power energy balance."""
+    result = passive.timedischarge(
+        initial, minimum, 1.0, 1.0, dt=0.25, RMS=rms, Eremain=True
+    )
+    assert result == pytest.approx((time, energy))
