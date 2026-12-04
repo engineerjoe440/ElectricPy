@@ -274,6 +274,9 @@ def timedischarge(Vinit, Vmin, C, P, dt=1e-3, RMS=True, Eremain=False):
     -------
     Returns time to discharge from Vinit to Vmin in seconds.
     May also return remaining energy in capacitor if Eremain=True
+
+    If the initial peak voltage is already below Vmin, returns zero
+    elapsed time and, if requested, the initial stored energy.
     """
     t = 0  # start at time t=0
     if RMS:
@@ -281,6 +284,10 @@ def timedischarge(Vinit, Vmin, C, P, dt=1e-3, RMS=True, Eremain=False):
     else:
         vo = Vinit
     vc = loadedvcapdischarge(t, vo, C, P)  # set initial cap voltage
+    if vc < Vmin:
+        if Eremain:
+            return 0, capenergy(C, vc)
+        return 0
     while vc >= Vmin:
         t = t + dt  # increment the time
         vcp = vc  # save previous voltage
