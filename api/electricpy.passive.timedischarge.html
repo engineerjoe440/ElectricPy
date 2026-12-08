@@ -1448,6 +1448,8 @@ voltage given set of inputs.</p>
 <dd class="field-even"><p><ul class="simple">
 <li><p><em>Returns time to discharge from Vinit to Vmin in seconds.</em></p></li>
 <li><p><em>May also return remaining energy in capacitor if Eremain=True</em></p></li>
+<li><p><em>If the initial peak voltage is already below Vmin, returns zero</em></p></li>
+<li><p><em>elapsed time and, if requested, the initial stored energy.</em></p></li>
 </ul>
 </p>
 </dd>
@@ -1513,7 +1515,7 @@ voltage given set of inputs.</p>
     <script id="__config" type="application/json">{"base": "..", "features": [], "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}}</script>
     
       
-        <script src="../_static/sphinx_immaterial_theme.32136f45f91ae6956.min.js?v=a7a9472a"></script>
+        <script src="../_static/sphinx_immaterial_theme.ce3f826234c1e494c.min.js?v=6917d573"></script>
     
   </body>
 </html>

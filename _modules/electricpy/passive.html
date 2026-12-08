@@ -674,6 +674,9 @@
 <span class="sd">    -------</span>
 <span class="sd">    Returns time to discharge from Vinit to Vmin in seconds.</span>
 <span class="sd">    May also return remaining energy in capacitor if Eremain=True</span>
+
+<span class="sd">    If the initial peak voltage is already below Vmin, returns zero</span>
+<span class="sd">    elapsed time and, if requested, the initial stored energy.</span>
 <span class="sd">    """</span>
     <span class="n">t</span> <span class="o">=</span> <span class="mi">0</span>  <span class="c1"># start at time t=0</span>
     <span class="k">if</span> <span class="n">RMS</span><span class="p">:</span>
@@ -681,6 +684,10 @@
     <span class="k">else</span><span class="p">:</span>
         <span class="n">vo</span> <span class="o">=</span> <span class="n">Vinit</span>
     <span class="n">vc</span> <span class="o">=</span> <span class="n">loadedvcapdischarge</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="n">vo</span><span class="p">,</span> <span class="n">C</span><span class="p">,</span> <span class="n">P</span><span class="p">)</span>  <span class="c1"># set initial cap voltage</span>
+    <span class="k">if</span> <span class="n">vc</span> <span class="o">&lt;</span> <span class="n">Vmin</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">Eremain</span><span class="p">:</span>
+            <span class="k">return</span> <span class="mi">0</span><span class="p">,</span> <span class="n">capenergy</span><span class="p">(</span><span class="n">C</span><span class="p">,</span> <span class="n">vc</span><span class="p">)</span>
+        <span class="k">return</span> <span class="mi">0</span>
     <span class="k">while</span> <span class="n">vc</span> <span class="o">&gt;=</span> <span class="n">Vmin</span><span class="p">:</span>
         <span class="n">t</span> <span class="o">=</span> <span class="n">t</span> <span class="o">+</span> <span class="n">dt</span>  <span class="c1"># increment the time</span>
         <span class="n">vcp</span> <span class="o">=</span> <span class="n">vc</span>  <span class="c1"># save previous voltage</span>
@@ -1077,7 +1084,7 @@
     <script id="__config" type="application/json">{"base": "../..", "features": [], "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}}</script>
     
       
-        <script src="../../_static/sphinx_immaterial_theme.32136f45f91ae6956.min.js?v=a7a9472a"></script>
+        <script src="../../_static/sphinx_immaterial_theme.ce3f826234c1e494c.min.js?v=6917d573"></script>
     
   </body>
 </html>
