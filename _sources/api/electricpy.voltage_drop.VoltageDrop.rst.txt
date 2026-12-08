@@ -1,0 +1,43 @@
+electricpy.voltage\_drop.VoltageDrop
+====================================
+
+.. currentmodule:: electricpy.voltage_drop
+
+.. autoclass:: VoltageDrop
+
+   
+   .. automethod:: __init__
+
+   
+   .. rubric:: Methods
+
+   .. autosummary::
+   
+      ~VoltageDrop.__init__
+      ~VoltageDrop.is_within
+      ~VoltageDrop.max_length
+      ~VoltageDrop.min_section
+      ~VoltageDrop.recommended_section
+   
+   
+
+   
+   
+   .. rubric:: Attributes
+
+   .. autosummary::
+   
+      ~VoltageDrop.current_type
+      ~VoltageDrop.material_resistivity
+      ~VoltageDrop.power_factor
+      ~VoltageDrop.reactance
+      ~VoltageDrop.resistivity
+      ~VoltageDrop.voltage_at_load
+      ~VoltageDrop.voltage_drop
+      ~VoltageDrop.voltage_drop_percent
+      ~VoltageDrop.current
+      ~VoltageDrop.length
+      ~VoltageDrop.section
+      ~VoltageDrop.voltage
+   
+   

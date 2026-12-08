@@ -1,0 +1,26 @@
+﻿electricpy.voltage\_drop
+========================
+
+.. rubric:: Description
+
+.. automodule:: electricpy.voltage_drop
+
+.. currentmodule:: electricpy.voltage_drop
+
+
+
+
+.. rubric:: Classes
+
+.. autosummary::
+    :toctree: .
+    
+    CurrentType
+    
+    VoltageDrop
+    
+
+
+
+
+

@@ -1,0 +1,25 @@
+electricpy.voltage\_drop.CurrentType
+====================================
+
+.. currentmodule:: electricpy.voltage_drop
+
+.. autoclass:: CurrentType
+
+   
+   .. automethod:: __init__
+
+   
+   
+
+   
+   
+   .. rubric:: Attributes
+
+   .. autosummary::
+   
+      ~CurrentType.DC
+      ~CurrentType.AC_MONO_PHASE
+      ~CurrentType.AC_BI_PHASE
+      ~CurrentType.AC_THREE_PHASE
+   
+   
