@@ -39,3 +39,4 @@ to aid in scientific calculations.
    electricpy.phasor
    electricpy.sim
    electricpy.visu
+   electricpy.voltage_drop
