@@ -236,11 +236,13 @@ def rfft(arr, dt=0.01, absolute=True, resample=True):
     absolute:   bool, optional
                 Control argument to force absolute
                 values, default=True
-    resample:   bool, optional
+    resample:   bool or int, optional
                 Control argument specifying whether
-                the FFT output should be resampled,
-                or if it should have a specific
-                resampling rate, default=True
+                the FFT output should be downsampled.
+                True keeps the bins closest to 1 Hz
+                apart, False returns every bin and an
+                integer n keeps every n-th bin,
+                default=True
 
     Returns
     -------
@@ -251,16 +253,15 @@ def rfft(arr, dt=0.01, absolute=True, resample=True):
         fourier = abs(_np.fft.rfft(arr))
     else:
         fourier = _np.fft.rfft(arr)
-    if resample:
-        # Evaluate the Downsampling Ratio
-        dn = int(dt * len(arr))
-        # Downsample to remove unnecessary points
-        fixed_fft = filter.dnsample(fourier, dn)
-        return fixed_fft
     if not resample:
         return fourier
-    # Condition Resample Value
-    resample = int(resample)
+    if isinstance(resample, (bool, _np.bool_)):
+        # Bins are 1/(dt*N) Hz apart, so dt*N bins span 1 Hz; signals shorter
+        # than one second already have a coarser spacing and keep every bin
+        ratio = max(round(dt * len(arr)), 1)
+    else:
+        ratio = int(resample)
+        if ratio < 1:
+            raise ValueError("Resampling rate must be at least 1.")
     # Downsample to remove unnecessary points
-    fixed_fft = filter.dnsample(fourier, resample)
-    return fixed_fft
+    return fourier[::ratio]
