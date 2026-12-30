@@ -1,2 +1,8 @@
+target-version = "py37"
+
 [lint]
+extend-select = ["B", "D", "I", "NPY", "RUF", "UP"]
 ignore = ["E741"]
+
+[lint.pydocstyle]
+convention = "numpy"
