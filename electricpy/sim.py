@@ -504,8 +504,11 @@ def statespace(A, B, x=None, func=None, C=None, D=None, simpts=9999, NN=10000, d
 
     # Test for NN and simpts
     if simpts >= NN:
-        _warn("WARNING: NN must be greater than simpts; NN=" + str(NN) +
-              "simpts=" + str(simpts), " Autocorrecting simpts to be NN-1.")
+        _warn(
+            "WARNING: NN must be greater than simpts; NN=" + str(NN) +
+            "simpts=" + str(simpts), " Autocorrecting simpts to be NN-1.",
+            stacklevel=2
+        )
         simpts = NN - 1
 
     # Test for C and D matricies
@@ -513,7 +516,10 @@ def statespace(A, B, x=None, func=None, C=None, D=None, simpts=9999, NN=10000, d
         solution = 3  # Set to solve and plot complete output
     elif isinstance(C, typetest) and not isinstance(D, typetest):
         if D is None:
-            _warn("WARNING: D matrix not provided; D now assumed to be 0.")
+            _warn(
+                "WARNING: D matrix not provided; D now assumed to be 0.",
+                stacklevel=2
+            )
             D = _np.matrix('0')
             solution = 3  # Set to solve and plot complete output
     else:
@@ -584,13 +590,13 @@ def statespace(A, B, x=None, func=None, C=None, D=None, simpts=9999, NN=10000, d
         raise ValueError("Matrix 'A' is not NxN matrix.")
     if (rA != rB):  # A and B matricies don't have same number of rows
         if (B.size % rA) == 0:  # Elements in B divisible by rows in A
-            _warn("WARNING: Reshaping 'B' matrix to match 'A' matrix.")
+            _warn("WARNING: Reshaping 'B' matrix to match 'A' matrix.", stacklevel=2)
             B = _np.matrix.reshape(B, (rA, int(B.size / rA)))  # Reshape Matrix
         else:
             raise ValueError("'A' matrix dimensions don't match 'B' matrix dimensions.")
     elif (rA != rx):  # A and x matricies don't have same number of rows
         if (x.size % rA) == 0:  # Elements in x divisible by rows in A
-            _warn("WARNING: Reshaping 'x' matrix to match 'A' matrix.")
+            _warn("WARNING: Reshaping 'x' matrix to match 'A' matrix.", stacklevel=2)
             x = _np.matrix.reshape(x, (rA, 1))  # Reshape Matrix
         else:
             raise ValueError("'A' matrix dimensions don't match 'B' matrix dimensions.")
@@ -601,7 +607,7 @@ def statespace(A, B, x=None, func=None, C=None, D=None, simpts=9999, NN=10000, d
     if (solution == 3) and ((cD != rF) or (rD != 1)):  # Number of elements in D don't meet requirements
         if (cD == rD) and (cD == 1) and (D[0] == 0):  # D matrix is set to [0]
             D = _np.asmatrix(_np.zeros(rF))  # Re-create D to meet requirements
-            _warn("WARNING: Autogenerating 'D' matrix of zeros to match forcing functions.")
+            _warn("WARNING: Autogenerating 'D' matrix of zeros to match forcing functions.", stacklevel=2)
         else:
             raise ValueError("'D' matrix dimensions don't match forcing function dimensions.")
 
@@ -827,7 +833,7 @@ def NewtonRaphson(F, J, X0, eps=1e-4, mxiter=100, lsq_eps=0.25):
             # Warn User, but only Once
             if not user_has_been_warned:
                 user_has_been_warned = True
-                _warn("WARNING: Singular matrix, attempting LSQ method.")
+                _warn("WARNING: Singular matrix, attempting LSQ method.", stacklevel=2)
             # Calculate Delta Using Least-Squares Inverse
             delta = - inv(J(X0)).dot(F_value)
             # Change Epsilon Test
@@ -840,9 +846,9 @@ def NewtonRaphson(F, J, X0, eps=1e-4, mxiter=100, lsq_eps=0.25):
     # Here, either a solution is found, or too many iterations
     if abs(F_norm) > teps:
         iteration_counter = -1
-        _warn("WARNING: Maximum number of iterations exceeded.")
-        _warn("Most recent delta:" + str(delta))
-        _warn("Most recent F-Norm:" + str(F_norm))
+        _warn("WARNING: Maximum number of iterations exceeded.", stacklevel=2)
+        _warn("Most recent delta:" + str(delta), stacklevel=2)
+        _warn("Most recent F-Norm:" + str(F_norm), stacklevel=2)
     return X0, iteration_counter
 
 

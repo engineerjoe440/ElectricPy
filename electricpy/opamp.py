@@ -321,7 +321,7 @@ def inverting_summing(*inputs, Vout=None, Rf=None):
     input_list = list(inputs)
 
     # Check if exactly one input is None
-    if ([Vout, Rf] + input_list).count(None) != 1:
+    if ([Vout, Rf, *input_list]).count(None) != 1:
         raise ValueError("Exactly one input should be None")
 
     # Check that each input has 2 values

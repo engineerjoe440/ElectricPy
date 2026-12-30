@@ -836,7 +836,7 @@ def curdiv(Ri, Rset, Vin=None, Iin=None, Vout=False, combine=True):
     # Calculate The total impedance
     if combine:
         # Combine tuples, then calculate total resistance
-        Rtot = parallelz(Rset + (Ri,))
+        Rtot = parallelz((*Rset, Ri))
     else:
         Rtot = parallelz(Rset)
     # Determine Whether Input was given as Voltage or Current

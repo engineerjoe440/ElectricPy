@@ -4,7 +4,7 @@ from electricpy import opamp
 
 
 def test_non_inverting():
-    """Validate non_inverting op-amp functionality"""
+    """Validate non_inverting op-amp functionality."""
     assert opamp.non_inverting(Vin=None, Vout=10, Rg=5, Rf=15) == pytest.approx(
         2.5, abs=0.1
     )
@@ -20,7 +20,7 @@ def test_non_inverting():
 
 
 def test_inverting():
-    """Validate inverting op-amp functionality"""
+    """Validate inverting op-amp functionality."""
     assert opamp.inverting(Vin=None, Vout=10, Rin=5, Rf=15) == pytest.approx(
         -3.3333, abs=0.1
     )
@@ -34,7 +34,7 @@ def test_inverting():
 
 
 def test_differential():
-    """Validate differential op-amp functionality"""
+    """Validate differential op-amp functionality."""
     assert opamp.differential(
         V1=None, V2=1, Vout=-10, R1=1, R2=1, Rf=10, Rg=10
     ) == pytest.approx(2.0, abs=0.1)
@@ -59,7 +59,7 @@ def test_differential():
 
 
 def test_inverting_summing():
-    """Validate inverting_summing op-amp functionality"""
+    """Validate inverting_summing op-amp functionality."""
     assert opamp.inverting_summing(
         None, 10, 3, 10, 1, 10, Vout=-6, Rf=10
     ) == pytest.approx(2.0, abs=0.1)
