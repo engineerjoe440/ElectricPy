@@ -290,6 +290,7 @@ def inverting_summing(*inputs, Vout=None, Rf=None):
     .. math:: V_{out}=-R_f(\\frac{V_1}{R_1}+\\frac{V_2}{R_2}\\ldots \\frac{V_n}{R_n})
 
     .. image:: https://www.basictables.com/media/inverting-summing-opamp-circuit.png
+
     Examples
     --------
     >>> from electricpy.opamp import inverting_summing

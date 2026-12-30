@@ -596,7 +596,7 @@ def statespace(A, B, x=None, func=None, C=None, D=None, simpts=9999, NN=10000, d
             raise ValueError("'A' matrix dimensions don't match 'B' matrix dimensions.")
     elif (cB != rF) or (cF != 1):  # Forcing Function matrix doesn't match B matrix
         raise ValueError("'B' matrix dimensions don't match forcing function dimensions.")
-    if (solution == 3) and (cC != cA) or (rC != 1):  # Number of elements in C don't meet requirements
+    if ((solution == 3) and (cC != cA)) or (rC != 1):  # Number of elements in C don't meet requirements
         raise ValueError("'C' matrix dimensions don't match state-space variable dimensions.")
     if (solution == 3) and ((cD != rF) or (rD != 1)):  # Number of elements in D don't meet requirements
         if (cD == rD) and (cD == 1) and (D[0] == 0):  # D matrix is set to [0]

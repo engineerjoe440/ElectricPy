@@ -52,7 +52,6 @@ def test_bridge_impedance():
 
 def test_dynetz():
     """Validate dynetz behavior."""
-
     from electricpy import dynetz
     z1 = complex(3, 3)
     z2 = complex(3, 3)
@@ -68,7 +67,6 @@ def test_dynetz():
 
 def test_powerset():
     """Validate powerset behavior."""
-
     from electricpy import powerset
 
     # Test case 0
@@ -133,7 +131,6 @@ def test_suspension_insulators():
 
 def test_propagation_constants():
     """Validate propagation constants behavior."""
-
     from electricpy import propagation_constants
     z = complex(0.5, 0.9)
     y = complex(0, 6e-6)
@@ -147,7 +144,6 @@ def test_propagation_constants():
 
 def test_funcrms():
     """Validate funcrms behavior."""
-
     from electricpy.math import funcrms
 
     def f(x):
@@ -157,7 +153,6 @@ def test_funcrms():
 
 def test_convolve():
     """Validate convolve behavior."""
-
     from electricpy.math import convolve
     A = (1,1,1)
     B = (1,1,1)
@@ -166,7 +161,6 @@ def test_convolve():
 
 def test_ic_555_astable():
     """Validate ic 555 astable behavior."""
-
     from electricpy import ic_555_astable
 
     # Astable configuration
@@ -183,7 +177,6 @@ def test_ic_555_astable():
 
 def test_slew_rate():
     """Validate slew rate behavior."""
-
     from electricpy import slew_rate
 
     SR = slew_rate(V=1, freq=1, find='SR')
@@ -219,7 +212,6 @@ def test_pi_attenuator():
 
 def test_inductor_voltdiv():
     """Validate inductor voltdiv behavior."""
-
     from electricpy.passive import inductive_voltdiv
 
     params = {

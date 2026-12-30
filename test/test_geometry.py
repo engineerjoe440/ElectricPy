@@ -50,7 +50,6 @@ class Testslope:
 
     def test_1(self):
         """Validate slope scenario 1."""
-
         p1 = Point(1, 2)
         p2 = Point(2, 2)
 

@@ -11,7 +11,6 @@ from electricpy.geometry.circle import Circle, construct
 class TestArea:
     def test_0(self):
         """Validate area scenario 0."""
-
         c = Circle((0, 0), 1)
         assert c.area() == cmath.pi
 
@@ -20,7 +19,6 @@ class TestArea:
 
     def test_1(self):
         """Validate area scenario 1."""
-
         c = Circle((0, 0), 1.1)
         assert c.area() == cmath.pi * 1.1**2
 
@@ -31,7 +29,6 @@ class TestArea:
 class TestCircumference:
     def test_0(self):
         """Validate circumference scenario 0."""
-
         c = Circle((0, 0), 1)
         assert c.circumference() == cmath.pi * 2
 
@@ -40,7 +37,6 @@ class TestCircumference:
 
     def test_1(self):
         """Validate circumference scenario 1."""
-
         c = Circle((0, 0), 1.1)
         assert c.circumference() == cmath.pi * 2.2
 
@@ -60,7 +56,6 @@ class TestTangent:
 
     def test_1(self):
         """Validate tangent scenario 1."""
-
         from test import compare_lines
 
         c = Circle((0, 0), 1)
@@ -84,7 +79,6 @@ class TestNormal:
 
     def test_1(self):
         """Validate normal scenario 1."""
-
         from test import compare_lines
 
         c = Circle((0, 0), 1)

@@ -255,7 +255,7 @@ class Circle:
         other: Circle,
         *,
         tol: float = 1e-9
-    ) -> None | Point | tuple[Point, Point] | str:
+    ) -> Point | tuple[Point, Point] | str | None:
         """
         Return the intersection(s) of this circle with another circle.
 
@@ -334,7 +334,7 @@ class Circle:
         return (p1, p2)
 
     # Backward-compatible misspelling (kept on purpose)
-    def intersetion(self, other) -> None | Point | tuple[Point, Point] | str:
+    def intersetion(self, other) -> Point | tuple[Point, Point] | str | None:
         """Backward compatible alias for intersection()."""
         return self.intersection(other)
 

@@ -5,7 +5,6 @@ import numpy as np
 
 def test_abc_to_seq():
     """Validate abc to seq behavior."""
-
     from electricpy.conversions import abc_to_seq
     a = cmath.rect(1, np.radians(120))
 

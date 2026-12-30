@@ -60,7 +60,6 @@ class TestVectarray:
 
     def test_0(self):
         """Validate vectarray scenario 0."""
-
         A = [2+3j, 4+5j, 6+7j, 8+9j]
         B = vectarray(A)
 
@@ -70,7 +69,6 @@ class TestVectarray:
 
     def test_1(self):
         """Validate vectarray scenario 1."""
-
         A = np.random.random(size = 16)
         B = vectarray(A)
 
