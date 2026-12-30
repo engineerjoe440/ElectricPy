@@ -633,11 +633,13 @@
 <span class="sd">    absolute:   bool, optional</span>
 <span class="sd">                Control argument to force absolute</span>
 <span class="sd">                values, default=True</span>
-<span class="sd">    resample:   bool, optional</span>
+<span class="sd">    resample:   bool or int, optional</span>
 <span class="sd">                Control argument specifying whether</span>
-<span class="sd">                the FFT output should be resampled,</span>
-<span class="sd">                or if it should have a specific</span>
-<span class="sd">                resampling rate, default=True</span>
+<span class="sd">                the FFT output should be downsampled.</span>
+<span class="sd">                True keeps the bins closest to 1 Hz</span>
+<span class="sd">                apart, False returns every bin and an</span>
+<span class="sd">                integer n keeps every n-th bin,</span>
+<span class="sd">                default=True</span>
 
 <span class="sd">    Returns</span>
 <span class="sd">    -------</span>
@@ -648,19 +650,18 @@
         <span class="n">fourier</span> <span class="o">=</span> <span class="nb">abs</span><span class="p">(</span><span class="n">_np</span><span class="o">.</span><span class="n">fft</span><span class="o">.</span><span class="n">rfft</span><span class="p">(</span><span class="n">arr</span><span class="p">))</span>
     <span class="k">else</span><span class="p">:</span>
         <span class="n">fourier</span> <span class="o">=</span> <span class="n">_np</span><span class="o">.</span><span class="n">fft</span><span class="o">.</span><span class="n">rfft</span><span class="p">(</span><span class="n">arr</span><span class="p">)</span>
-    <span class="k">if</span> <span class="n">resample</span><span class="p">:</span>
-        <span class="c1"># Evaluate the Downsampling Ratio</span>
-        <span class="n">dn</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">dt</span> <span class="o">*</span> <span class="nb">len</span><span class="p">(</span><span class="n">arr</span><span class="p">))</span>
-        <span class="c1"># Downsample to remove unnecessary points</span>
-        <span class="n">fixed_fft</span> <span class="o">=</span> <span class="nb">filter</span><span class="o">.</span><span class="n">dnsample</span><span class="p">(</span><span class="n">fourier</span><span class="p">,</span> <span class="n">dn</span><span class="p">)</span>
-        <span class="k">return</span> <span class="n">fixed_fft</span>
     <span class="k">if</span> <span class="ow">not</span> <span class="n">resample</span><span class="p">:</span>
         <span class="k">return</span> <span class="n">fourier</span>
-    <span class="c1"># Condition Resample Value</span>
-    <span class="n">resample</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">resample</span><span class="p">)</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">resample</span><span class="p">,</span> <span class="p">(</span><span class="nb">bool</span><span class="p">,</span> <span class="n">_np</span><span class="o">.</span><span class="n">bool_</span><span class="p">)):</span>
+        <span class="c1"># Bins are 1/(dt*N) Hz apart, so dt*N bins span 1 Hz; signals shorter</span>
+        <span class="c1"># than one second already have a coarser spacing and keep every bin</span>
+        <span class="n">ratio</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="nb">round</span><span class="p">(</span><span class="n">dt</span> <span class="o">*</span> <span class="nb">len</span><span class="p">(</span><span class="n">arr</span><span class="p">)),</span> <span class="mi">1</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">ratio</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">resample</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">ratio</span> <span class="o">&lt;</span> <span class="mi">1</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Resampling rate must be at least 1."</span><span class="p">)</span>
     <span class="c1"># Downsample to remove unnecessary points</span>
-    <span class="n">fixed_fft</span> <span class="o">=</span> <span class="nb">filter</span><span class="o">.</span><span class="n">dnsample</span><span class="p">(</span><span class="n">fourier</span><span class="p">,</span> <span class="n">resample</span><span class="p">)</span>
-    <span class="k">return</span> <span class="n">fixed_fft</span></div>
+    <span class="k">return</span> <span class="n">fourier</span><span class="p">[::</span><span class="n">ratio</span><span class="p">]</span></div>
 
 </code></pre></div>
 

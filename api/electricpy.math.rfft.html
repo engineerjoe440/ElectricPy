@@ -687,7 +687,7 @@
       <span aria-label="Python parameter" class="objinfo-icon objinfo-icon__sub-data" title="Python parameter">p</span>
     
     <span class="md-ellipsis">
-      <span title="electricpy.math.rfft.resample (Python parameter) — Control argument specifying whether the FFT output should be resampled, or if it should have a specific resampling rate, default=True"><span>resample</span></span>
+      <span title="electricpy.math.rfft.resample (Python parameter) — Control argument specifying whether the FFT output should be downsampled. True keeps the bins closest to 1 Hz apart, False returns every bin and an integer n keeps every n-th bin, default=True"><span>resample</span></span>
     </span>
   </a>
   
@@ -1088,7 +1088,7 @@
       <span aria-label="Python parameter" class="objinfo-icon objinfo-icon__sub-data" title="Python parameter">p</span>
     
     <span class="md-ellipsis">
-      <span title="electricpy.math.rfft.resample (Python parameter) — Control argument specifying whether the FFT output should be resampled, or if it should have a specific resampling rate, default=True"><span>resample</span></span>
+      <span title="electricpy.math.rfft.resample (Python parameter) — Control argument specifying whether the FFT output should be downsampled. True keeps the bins closest to 1 Hz apart, False returns every bin and an integer n keeps every n-th bin, default=True"><span>resample</span></span>
     </span>
   </a>
   
@@ -1133,7 +1133,7 @@
 <h1 id="electricpy-math-rfft">electricpy.math.rfft<a class="headerlink" href="#electricpy-math-rfft" title="Link to this heading">¶</a></h1>
 <dl class="py function objdesc">
 <dt class="sig sig-object highlight py" id="electricpy.math.rfft">
-<span class="sig-prename descclassname"><span class="pre">electricpy.math.</span></span><span class="sig-name descname"><span class="pre">rfft</span></span><span class="sig-paren">(</span><span class="sig-param-decl"><em class="sig-param"><a class="n reference internal" href="#electricpy.math.rfft.arr" title="electricpy.math.rfft.arr (Python parameter) — The input array representing the signal"><span class="n"><span class="pre">arr</span></span></a></em>, </span><span class="sig-param-decl"><em class="sig-param"><a class="n reference internal" href="#electricpy.math.rfft.dt" title="electricpy.math.rfft.dt (Python parameter) — The time-step used for the array, default=0.01"><span class="n"><span class="pre">dt</span></span></a><span class="o"><span class="pre">=</span></span><code class="code python default_value docutils literal highlight highlight-python"><span class="mf">0.01</span></code></em>, </span><span class="sig-param-decl"><em class="sig-param"><a class="n reference internal" href="#electricpy.math.rfft.absolute" title="electricpy.math.rfft.absolute (Python parameter) — Control argument to force absolute values, default=True"><span class="n"><span class="pre">absolute</span></span></a><span class="o"><span class="pre">=</span></span><code class="code python default_value docutils literal highlight highlight-python"><span class="kc">True</span></code></em>, </span><span class="sig-param-decl"><em class="sig-param"><a class="n reference internal" href="#electricpy.math.rfft.resample" title="electricpy.math.rfft.resample (Python parameter) — Control argument specifying whether the FFT output should be resampled, or if it should have a specific resampling rate, default=True"><span class="n"><span class="pre">resample</span></span></a><span class="o"><span class="pre">=</span></span><code class="code python default_value docutils literal highlight highlight-python"><span class="kc">True</span></code></em></span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/electricpy/math.html#rfft"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#electricpy.math.rfft" title="Link to this definition">¶</a></dt>
+<span class="sig-prename descclassname"><span class="pre">electricpy.math.</span></span><span class="sig-name descname"><span class="pre">rfft</span></span><span class="sig-paren">(</span><span class="sig-param-decl"><em class="sig-param"><a class="n reference internal" href="#electricpy.math.rfft.arr" title="electricpy.math.rfft.arr (Python parameter) — The input array representing the signal"><span class="n"><span class="pre">arr</span></span></a></em>, </span><span class="sig-param-decl"><em class="sig-param"><a class="n reference internal" href="#electricpy.math.rfft.dt" title="electricpy.math.rfft.dt (Python parameter) — The time-step used for the array, default=0.01"><span class="n"><span class="pre">dt</span></span></a><span class="o"><span class="pre">=</span></span><code class="code python default_value docutils literal highlight highlight-python"><span class="mf">0.01</span></code></em>, </span><span class="sig-param-decl"><em class="sig-param"><a class="n reference internal" href="#electricpy.math.rfft.absolute" title="electricpy.math.rfft.absolute (Python parameter) — Control argument to force absolute values, default=True"><span class="n"><span class="pre">absolute</span></span></a><span class="o"><span class="pre">=</span></span><code class="code python default_value docutils literal highlight highlight-python"><span class="kc">True</span></code></em>, </span><span class="sig-param-decl"><em class="sig-param"><a class="n reference internal" href="#electricpy.math.rfft.resample" title="electricpy.math.rfft.resample (Python parameter) — Control argument specifying whether the FFT output should be downsampled. True keeps the bins closest to 1 Hz apart, False returns every bin and an integer n keeps every n-th bin, default=True"><span class="n"><span class="pre">resample</span></span></a><span class="o"><span class="pre">=</span></span><code class="code python default_value docutils literal highlight highlight-python"><span class="kc">True</span></code></em></span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/electricpy/math.html#rfft"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#electricpy.math.rfft" title="Link to this definition">¶</a></dt>
 <dd><p>RFFT Function.</p>
 <p>This function is designed to evaluate the real FFT
 of a input signal in the form of an array or list.</p>
@@ -1148,10 +1148,12 @@ default=0.01</p>
 <dt id="electricpy.math.rfft.absolute"><span class="sig-name descname">absolute</span><span class="p"> : </span><span class="desctype"><span class="desctype">bool, optional</span></span><a class="headerlink" href="#electricpy.math.rfft.absolute" title="Permalink to this definition">¶</a></dt><dd><p>Control argument to force absolute
 values, default=True</p>
 </dd>
-<dt id="electricpy.math.rfft.resample"><span class="sig-name descname">resample</span><span class="p"> : </span><span class="desctype"><span class="desctype">bool, optional</span></span><a class="headerlink" href="#electricpy.math.rfft.resample" title="Permalink to this definition">¶</a></dt><dd><p>Control argument specifying whether
-the FFT output should be resampled,
-or if it should have a specific
-resampling rate, default=True</p>
+<dt id="electricpy.math.rfft.resample"><span class="sig-name descname">resample</span><span class="p"> : </span><span class="desctype"><span class="desctype">bool or int, optional</span></span><a class="headerlink" href="#electricpy.math.rfft.resample" title="Permalink to this definition">¶</a></dt><dd><p>Control argument specifying whether
+the FFT output should be downsampled.
+True keeps the bins closest to 1 Hz
+apart, False returns every bin and an
+integer n keeps every n-th bin,
+default=True</p>
 </dd>
 </dl>
 </dd>
