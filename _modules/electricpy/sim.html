@@ -895,8 +895,11 @@
 
     <span class="c1"># Test for NN and simpts</span>
     <span class="k">if</span> <span class="n">simpts</span> <span class="o">&gt;=</span> <span class="n">NN</span><span class="p">:</span>
-        <span class="n">_warn</span><span class="p">(</span><span class="s2">"WARNING: NN must be greater than simpts; NN="</span> <span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="n">NN</span><span class="p">)</span> <span class="o">+</span>
-              <span class="s2">"simpts="</span> <span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="n">simpts</span><span class="p">),</span> <span class="s2">" Autocorrecting simpts to be NN-1."</span><span class="p">)</span>
+        <span class="n">_warn</span><span class="p">(</span>
+            <span class="s2">"WARNING: NN must be greater than simpts; NN="</span> <span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="n">NN</span><span class="p">)</span> <span class="o">+</span>
+            <span class="s2">"simpts="</span> <span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="n">simpts</span><span class="p">),</span> <span class="s2">" Autocorrecting simpts to be NN-1."</span><span class="p">,</span>
+            <span class="n">stacklevel</span><span class="o">=</span><span class="mi">2</span>
+        <span class="p">)</span>
         <span class="n">simpts</span> <span class="o">=</span> <span class="n">NN</span> <span class="o">-</span> <span class="mi">1</span>
 
     <span class="c1"># Test for C and D matricies</span>
@@ -904,7 +907,10 @@
         <span class="n">solution</span> <span class="o">=</span> <span class="mi">3</span>  <span class="c1"># Set to solve and plot complete output</span>
     <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">C</span><span class="p">,</span> <span class="n">typetest</span><span class="p">)</span> <span class="ow">and</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">D</span><span class="p">,</span> <span class="n">typetest</span><span class="p">):</span>
         <span class="k">if</span> <span class="n">D</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="n">_warn</span><span class="p">(</span><span class="s2">"WARNING: D matrix not provided; D now assumed to be 0."</span><span class="p">)</span>
+            <span class="n">_warn</span><span class="p">(</span>
+                <span class="s2">"WARNING: D matrix not provided; D now assumed to be 0."</span><span class="p">,</span>
+                <span class="n">stacklevel</span><span class="o">=</span><span class="mi">2</span>
+            <span class="p">)</span>
             <span class="n">D</span> <span class="o">=</span> <span class="n">_np</span><span class="o">.</span><span class="n">matrix</span><span class="p">(</span><span class="s1">'0'</span><span class="p">)</span>
             <span class="n">solution</span> <span class="o">=</span> <span class="mi">3</span>  <span class="c1"># Set to solve and plot complete output</span>
     <span class="k">else</span><span class="p">:</span>
@@ -975,24 +981,24 @@
         <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Matrix 'A' is not NxN matrix."</span><span class="p">)</span>
     <span class="k">if</span> <span class="p">(</span><span class="n">rA</span> <span class="o">!=</span> <span class="n">rB</span><span class="p">):</span>  <span class="c1"># A and B matricies don't have same number of rows</span>
         <span class="k">if</span> <span class="p">(</span><span class="n">B</span><span class="o">.</span><span class="n">size</span> <span class="o">%</span> <span class="n">rA</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>  <span class="c1"># Elements in B divisible by rows in A</span>
-            <span class="n">_warn</span><span class="p">(</span><span class="s2">"WARNING: Reshaping 'B' matrix to match 'A' matrix."</span><span class="p">)</span>
+            <span class="n">_warn</span><span class="p">(</span><span class="s2">"WARNING: Reshaping 'B' matrix to match 'A' matrix."</span><span class="p">,</span> <span class="n">stacklevel</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
             <span class="n">B</span> <span class="o">=</span> <span class="n">_np</span><span class="o">.</span><span class="n">matrix</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="n">B</span><span class="p">,</span> <span class="p">(</span><span class="n">rA</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">B</span><span class="o">.</span><span class="n">size</span> <span class="o">/</span> <span class="n">rA</span><span class="p">)))</span>  <span class="c1"># Reshape Matrix</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"'A' matrix dimensions don't match 'B' matrix dimensions."</span><span class="p">)</span>
     <span class="k">elif</span> <span class="p">(</span><span class="n">rA</span> <span class="o">!=</span> <span class="n">rx</span><span class="p">):</span>  <span class="c1"># A and x matricies don't have same number of rows</span>
         <span class="k">if</span> <span class="p">(</span><span class="n">x</span><span class="o">.</span><span class="n">size</span> <span class="o">%</span> <span class="n">rA</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>  <span class="c1"># Elements in x divisible by rows in A</span>
-            <span class="n">_warn</span><span class="p">(</span><span class="s2">"WARNING: Reshaping 'x' matrix to match 'A' matrix."</span><span class="p">)</span>
+            <span class="n">_warn</span><span class="p">(</span><span class="s2">"WARNING: Reshaping 'x' matrix to match 'A' matrix."</span><span class="p">,</span> <span class="n">stacklevel</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
             <span class="n">x</span> <span class="o">=</span> <span class="n">_np</span><span class="o">.</span><span class="n">matrix</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="p">(</span><span class="n">rA</span><span class="p">,</span> <span class="mi">1</span><span class="p">))</span>  <span class="c1"># Reshape Matrix</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"'A' matrix dimensions don't match 'B' matrix dimensions."</span><span class="p">)</span>
     <span class="k">elif</span> <span class="p">(</span><span class="n">cB</span> <span class="o">!=</span> <span class="n">rF</span><span class="p">)</span> <span class="ow">or</span> <span class="p">(</span><span class="n">cF</span> <span class="o">!=</span> <span class="mi">1</span><span class="p">):</span>  <span class="c1"># Forcing Function matrix doesn't match B matrix</span>
         <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"'B' matrix dimensions don't match forcing function dimensions."</span><span class="p">)</span>
-    <span class="k">if</span> <span class="p">(</span><span class="n">solution</span> <span class="o">==</span> <span class="mi">3</span><span class="p">)</span> <span class="ow">and</span> <span class="p">(</span><span class="n">cC</span> <span class="o">!=</span> <span class="n">cA</span><span class="p">)</span> <span class="ow">or</span> <span class="p">(</span><span class="n">rC</span> <span class="o">!=</span> <span class="mi">1</span><span class="p">):</span>  <span class="c1"># Number of elements in C don't meet requirements</span>
+    <span class="k">if</span> <span class="p">((</span><span class="n">solution</span> <span class="o">==</span> <span class="mi">3</span><span class="p">)</span> <span class="ow">and</span> <span class="p">(</span><span class="n">cC</span> <span class="o">!=</span> <span class="n">cA</span><span class="p">))</span> <span class="ow">or</span> <span class="p">(</span><span class="n">rC</span> <span class="o">!=</span> <span class="mi">1</span><span class="p">):</span>  <span class="c1"># Number of elements in C don't meet requirements</span>
         <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"'C' matrix dimensions don't match state-space variable dimensions."</span><span class="p">)</span>
     <span class="k">if</span> <span class="p">(</span><span class="n">solution</span> <span class="o">==</span> <span class="mi">3</span><span class="p">)</span> <span class="ow">and</span> <span class="p">((</span><span class="n">cD</span> <span class="o">!=</span> <span class="n">rF</span><span class="p">)</span> <span class="ow">or</span> <span class="p">(</span><span class="n">rD</span> <span class="o">!=</span> <span class="mi">1</span><span class="p">)):</span>  <span class="c1"># Number of elements in D don't meet requirements</span>
         <span class="k">if</span> <span class="p">(</span><span class="n">cD</span> <span class="o">==</span> <span class="n">rD</span><span class="p">)</span> <span class="ow">and</span> <span class="p">(</span><span class="n">cD</span> <span class="o">==</span> <span class="mi">1</span><span class="p">)</span> <span class="ow">and</span> <span class="p">(</span><span class="n">D</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">==</span> <span class="mi">0</span><span class="p">):</span>  <span class="c1"># D matrix is set to [0]</span>
             <span class="n">D</span> <span class="o">=</span> <span class="n">_np</span><span class="o">.</span><span class="n">asmatrix</span><span class="p">(</span><span class="n">_np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">rF</span><span class="p">))</span>  <span class="c1"># Re-create D to meet requirements</span>
-            <span class="n">_warn</span><span class="p">(</span><span class="s2">"WARNING: Autogenerating 'D' matrix of zeros to match forcing functions."</span><span class="p">)</span>
+            <span class="n">_warn</span><span class="p">(</span><span class="s2">"WARNING: Autogenerating 'D' matrix of zeros to match forcing functions."</span><span class="p">,</span> <span class="n">stacklevel</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"'D' matrix dimensions don't match forcing function dimensions."</span><span class="p">)</span>
 
@@ -1221,7 +1227,7 @@
             <span class="c1"># Warn User, but only Once</span>
             <span class="k">if</span> <span class="ow">not</span> <span class="n">user_has_been_warned</span><span class="p">:</span>
                 <span class="n">user_has_been_warned</span> <span class="o">=</span> <span class="kc">True</span>
-                <span class="n">_warn</span><span class="p">(</span><span class="s2">"WARNING: Singular matrix, attempting LSQ method."</span><span class="p">)</span>
+                <span class="n">_warn</span><span class="p">(</span><span class="s2">"WARNING: Singular matrix, attempting LSQ method."</span><span class="p">,</span> <span class="n">stacklevel</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
             <span class="c1"># Calculate Delta Using Least-Squares Inverse</span>
             <span class="n">delta</span> <span class="o">=</span> <span class="o">-</span> <span class="n">inv</span><span class="p">(</span><span class="n">J</span><span class="p">(</span><span class="n">X0</span><span class="p">))</span><span class="o">.</span><span class="n">dot</span><span class="p">(</span><span class="n">F_value</span><span class="p">)</span>
             <span class="c1"># Change Epsilon Test</span>
@@ -1234,9 +1240,9 @@
     <span class="c1"># Here, either a solution is found, or too many iterations</span>
     <span class="k">if</span> <span class="nb">abs</span><span class="p">(</span><span class="n">F_norm</span><span class="p">)</span> <span class="o">&gt;</span> <span class="n">teps</span><span class="p">:</span>
         <span class="n">iteration_counter</span> <span class="o">=</span> <span class="o">-</span><span class="mi">1</span>
-        <span class="n">_warn</span><span class="p">(</span><span class="s2">"WARNING: Maximum number of iterations exceeded."</span><span class="p">)</span>
-        <span class="n">_warn</span><span class="p">(</span><span class="s2">"Most recent delta:"</span> <span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="n">delta</span><span class="p">))</span>
-        <span class="n">_warn</span><span class="p">(</span><span class="s2">"Most recent F-Norm:"</span> <span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="n">F_norm</span><span class="p">))</span>
+        <span class="n">_warn</span><span class="p">(</span><span class="s2">"WARNING: Maximum number of iterations exceeded."</span><span class="p">,</span> <span class="n">stacklevel</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+        <span class="n">_warn</span><span class="p">(</span><span class="s2">"Most recent delta:"</span> <span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="n">delta</span><span class="p">),</span> <span class="n">stacklevel</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+        <span class="n">_warn</span><span class="p">(</span><span class="s2">"Most recent F-Norm:"</span> <span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="n">F_norm</span><span class="p">),</span> <span class="n">stacklevel</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">X0</span><span class="p">,</span> <span class="n">iteration_counter</span></div>
 
 

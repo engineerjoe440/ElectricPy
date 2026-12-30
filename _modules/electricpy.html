@@ -1242,7 +1242,7 @@
     <span class="c1"># Calculate The total impedance</span>
     <span class="k">if</span> <span class="n">combine</span><span class="p">:</span>
         <span class="c1"># Combine tuples, then calculate total resistance</span>
-        <span class="n">Rtot</span> <span class="o">=</span> <span class="n">parallelz</span><span class="p">(</span><span class="n">Rset</span> <span class="o">+</span> <span class="p">(</span><span class="n">Ri</span><span class="p">,))</span>
+        <span class="n">Rtot</span> <span class="o">=</span> <span class="n">parallelz</span><span class="p">((</span><span class="o">*</span><span class="n">Rset</span><span class="p">,</span> <span class="n">Ri</span><span class="p">))</span>
     <span class="k">else</span><span class="p">:</span>
         <span class="n">Rtot</span> <span class="o">=</span> <span class="n">parallelz</span><span class="p">(</span><span class="n">Rset</span><span class="p">)</span>
     <span class="c1"># Determine Whether Input was given as Voltage or Current</span>

@@ -383,8 +383,7 @@
 <span class="sd">"""</span>
 
 <span class="c1">################################################################################</span>
-<span class="c1"># TODO:</span>
-<span class="c1"># Add gain equations?</span>
+<span class="c1"># Potential enhancement: add gain equations.</span>
 
 
 <div class="viewcode-block" id="non_inverting">
@@ -438,30 +437,32 @@
     <span class="k">if</span> <span class="n">Vin</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
         <span class="k">try</span><span class="p">:</span>
             <span class="n">Vin</span> <span class="o">=</span> <span class="p">(</span><span class="n">Vout</span> <span class="o">*</span> <span class="n">Rg</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="n">Rg</span> <span class="o">+</span> <span class="n">Rf</span><span class="p">)</span>
-        <span class="k">except</span> <span class="ne">ZeroDivisionError</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Rg+Rf should be non-zero"</span><span class="p">)</span>
+        <span class="k">except</span> <span class="ne">ZeroDivisionError</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Rg+Rf should be non-zero"</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">exc</span>
         <span class="k">return</span> <span class="n">Vin</span>
 
     <span class="k">if</span> <span class="n">Vout</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
         <span class="k">try</span><span class="p">:</span>
             <span class="n">Vout</span> <span class="o">=</span> <span class="n">Vin</span> <span class="o">*</span> <span class="p">(</span><span class="n">Rg</span> <span class="o">+</span> <span class="n">Rf</span><span class="p">)</span> <span class="o">/</span> <span class="n">Rg</span>
-        <span class="k">except</span> <span class="ne">ZeroDivisionError</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Rg should be non-zero"</span><span class="p">)</span>
+        <span class="k">except</span> <span class="ne">ZeroDivisionError</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Rg should be non-zero"</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">exc</span>
         <span class="k">return</span> <span class="n">Vout</span>
 
     <span class="k">if</span> <span class="n">Rg</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
         <span class="k">try</span><span class="p">:</span>
             <span class="n">Rg</span> <span class="o">=</span> <span class="p">(</span><span class="n">Vin</span> <span class="o">*</span> <span class="n">Rf</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="n">Vout</span> <span class="o">-</span> <span class="n">Vin</span><span class="p">)</span>
-        <span class="k">except</span> <span class="ne">ZeroDivisionError</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Vout should not equal Vin"</span><span class="p">)</span>
+        <span class="k">except</span> <span class="ne">ZeroDivisionError</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Vout should not equal Vin"</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">exc</span>
         <span class="k">return</span> <span class="n">Rg</span>
 
     <span class="k">if</span> <span class="n">Rf</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
         <span class="k">try</span><span class="p">:</span>
             <span class="n">Rf</span> <span class="o">=</span> <span class="p">((</span><span class="n">Vout</span> <span class="o">*</span> <span class="n">Rg</span><span class="p">)</span> <span class="o">/</span> <span class="n">Vin</span><span class="p">)</span> <span class="o">-</span> <span class="n">Rg</span>
-        <span class="k">except</span> <span class="ne">ZeroDivisionError</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Vin should be non-zero"</span><span class="p">)</span>
-        <span class="k">return</span> <span class="n">Rf</span></div>
+        <span class="k">except</span> <span class="ne">ZeroDivisionError</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Vin should be non-zero"</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">exc</span>
+        <span class="k">return</span> <span class="n">Rf</span>
+
+    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Exactly one input should be None"</span><span class="p">)</span></div>
 
 
 
@@ -516,30 +517,32 @@
     <span class="k">if</span> <span class="n">Vin</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
         <span class="k">try</span><span class="p">:</span>
             <span class="n">Vin</span> <span class="o">=</span> <span class="o">-</span><span class="p">(</span><span class="n">Vout</span> <span class="o">*</span> <span class="n">Rin</span><span class="p">)</span> <span class="o">/</span> <span class="n">Rf</span>
-        <span class="k">except</span> <span class="ne">ZeroDivisionError</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Rf should be non-zero"</span><span class="p">)</span>
+        <span class="k">except</span> <span class="ne">ZeroDivisionError</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Rf should be non-zero"</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">exc</span>
         <span class="k">return</span> <span class="n">Vin</span>
 
     <span class="k">if</span> <span class="n">Vout</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
         <span class="k">try</span><span class="p">:</span>
             <span class="n">Vout</span> <span class="o">=</span> <span class="o">-</span><span class="p">(</span><span class="n">Vin</span> <span class="o">*</span> <span class="n">Rf</span><span class="p">)</span> <span class="o">/</span> <span class="n">Rin</span>
-        <span class="k">except</span> <span class="ne">ZeroDivisionError</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Rin should be non-zero"</span><span class="p">)</span>
+        <span class="k">except</span> <span class="ne">ZeroDivisionError</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Rin should be non-zero"</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">exc</span>
         <span class="k">return</span> <span class="n">Vout</span>
 
     <span class="k">if</span> <span class="n">Rin</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
         <span class="k">try</span><span class="p">:</span>
             <span class="n">Rin</span> <span class="o">=</span> <span class="o">-</span><span class="p">(</span><span class="n">Vin</span> <span class="o">*</span> <span class="n">Rf</span><span class="p">)</span> <span class="o">/</span> <span class="n">Vout</span>
-        <span class="k">except</span> <span class="ne">ZeroDivisionError</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Vout should be non-zero"</span><span class="p">)</span>
+        <span class="k">except</span> <span class="ne">ZeroDivisionError</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Vout should be non-zero"</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">exc</span>
         <span class="k">return</span> <span class="n">Rin</span>
 
     <span class="k">if</span> <span class="n">Rf</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
         <span class="k">try</span><span class="p">:</span>
             <span class="n">Rf</span> <span class="o">=</span> <span class="o">-</span><span class="p">(</span><span class="n">Vout</span> <span class="o">*</span> <span class="n">Rin</span><span class="p">)</span> <span class="o">/</span> <span class="n">Vin</span>
-        <span class="k">except</span> <span class="ne">ZeroDivisionError</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Vin should be non-zero"</span><span class="p">)</span>
-        <span class="k">return</span> <span class="n">Rf</span></div>
+        <span class="k">except</span> <span class="ne">ZeroDivisionError</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Vin should be non-zero"</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">exc</span>
+        <span class="k">return</span> <span class="n">Rf</span>
+
+    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Exactly one input should be None"</span><span class="p">)</span></div>
 
 
 
@@ -614,51 +617,53 @@
     <span class="k">if</span> <span class="n">V1</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
         <span class="k">try</span><span class="p">:</span>
             <span class="n">V1</span> <span class="o">=</span> <span class="o">-</span><span class="n">Vout</span> <span class="o">*</span> <span class="p">(</span><span class="n">R1</span> <span class="o">/</span> <span class="n">Rf</span><span class="p">)</span> <span class="o">+</span> <span class="n">V2</span> <span class="o">*</span> <span class="p">(</span><span class="n">Rg</span> <span class="o">/</span> <span class="p">(</span><span class="n">R2</span> <span class="o">+</span> <span class="n">Rg</span><span class="p">))</span> <span class="o">*</span> <span class="p">((</span><span class="n">R1</span> <span class="o">+</span> <span class="n">Rf</span><span class="p">)</span> <span class="o">/</span> <span class="n">Rf</span><span class="p">)</span>
-        <span class="k">except</span> <span class="ne">ZeroDivisionError</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"R2, Rf, Rg should be non-zero"</span><span class="p">)</span>
+        <span class="k">except</span> <span class="ne">ZeroDivisionError</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"R2, Rf, Rg should be non-zero"</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">exc</span>
         <span class="k">return</span> <span class="n">V1</span>
 
     <span class="k">if</span> <span class="n">V2</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
         <span class="k">try</span><span class="p">:</span>
             <span class="n">V2</span> <span class="o">=</span> <span class="p">(</span><span class="n">Vout</span> <span class="o">+</span> <span class="n">V1</span> <span class="o">*</span> <span class="p">(</span><span class="n">Rf</span> <span class="o">/</span> <span class="n">R1</span><span class="p">))</span> <span class="o">*</span> <span class="p">(((</span><span class="n">R2</span> <span class="o">+</span> <span class="n">Rg</span><span class="p">)</span> <span class="o">/</span> <span class="n">Rg</span><span class="p">)</span> <span class="o">*</span> <span class="p">(</span><span class="n">R1</span> <span class="o">/</span> <span class="p">(</span><span class="n">R1</span> <span class="o">+</span> <span class="n">Rf</span><span class="p">)))</span>
-        <span class="k">except</span> <span class="ne">ZeroDivisionError</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Rf should be non-zero"</span><span class="p">)</span>
+        <span class="k">except</span> <span class="ne">ZeroDivisionError</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Rf should be non-zero"</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">exc</span>
         <span class="k">return</span> <span class="n">V2</span>
 
     <span class="k">if</span> <span class="n">Vout</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
         <span class="k">try</span><span class="p">:</span>
             <span class="n">Vout</span> <span class="o">=</span> <span class="o">-</span><span class="n">V1</span> <span class="o">*</span> <span class="p">(</span><span class="n">Rf</span> <span class="o">/</span> <span class="n">R1</span><span class="p">)</span> <span class="o">+</span> <span class="n">V2</span> <span class="o">*</span> <span class="p">(</span><span class="n">Rg</span> <span class="o">/</span> <span class="p">(</span><span class="n">R2</span> <span class="o">+</span> <span class="n">Rg</span><span class="p">))</span> <span class="o">*</span> <span class="p">((</span><span class="n">R1</span> <span class="o">+</span> <span class="n">Rf</span><span class="p">)</span> <span class="o">/</span> <span class="n">R1</span><span class="p">)</span>
-        <span class="k">except</span> <span class="ne">ZeroDivisionError</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"R1, Rf, Rg should be non-zero"</span><span class="p">)</span>
+        <span class="k">except</span> <span class="ne">ZeroDivisionError</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"R1, Rf, Rg should be non-zero"</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">exc</span>
         <span class="k">return</span> <span class="n">Vout</span>
 
     <span class="k">if</span> <span class="n">R1</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
         <span class="k">try</span><span class="p">:</span>
             <span class="n">R1</span> <span class="o">=</span> <span class="p">(</span><span class="n">Rf</span> <span class="o">*</span> <span class="p">((</span><span class="n">V2</span> <span class="o">*</span> <span class="n">Rg</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="n">R2</span> <span class="o">+</span> <span class="n">Rg</span><span class="p">)</span> <span class="o">-</span> <span class="n">V1</span><span class="p">))</span> <span class="o">/</span> <span class="p">(</span><span class="n">Vout</span> <span class="o">-</span> <span class="p">(</span><span class="n">V2</span> <span class="o">*</span> <span class="n">Rg</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="n">R2</span> <span class="o">+</span> <span class="n">Rg</span><span class="p">))</span>
-        <span class="k">except</span> <span class="ne">ZeroDivisionError</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Invalid arguments, results in division by zero error"</span><span class="p">)</span>
+        <span class="k">except</span> <span class="ne">ZeroDivisionError</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Invalid arguments, results in division by zero error"</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">exc</span>
         <span class="k">return</span> <span class="n">R1</span>
 
     <span class="k">if</span> <span class="n">R2</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
         <span class="k">try</span><span class="p">:</span>
             <span class="n">R2</span> <span class="o">=</span> <span class="p">(</span><span class="n">V2</span> <span class="o">*</span> <span class="n">Rg</span> <span class="o">*</span> <span class="p">(</span><span class="n">R1</span> <span class="o">+</span> <span class="n">Rf</span><span class="p">))</span> <span class="o">/</span> <span class="p">(</span><span class="n">R1</span> <span class="o">*</span> <span class="p">(</span><span class="n">Vout</span> <span class="o">+</span> <span class="n">V1</span> <span class="o">*</span> <span class="p">(</span><span class="n">Rf</span> <span class="o">/</span> <span class="n">R1</span><span class="p">)))</span> <span class="o">-</span> <span class="n">Rg</span>
-        <span class="k">except</span> <span class="ne">ZeroDivisionError</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Invalid arguments, results in division by zero error"</span><span class="p">)</span>
+        <span class="k">except</span> <span class="ne">ZeroDivisionError</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Invalid arguments, results in division by zero error"</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">exc</span>
         <span class="k">return</span> <span class="n">R2</span>
 
     <span class="k">if</span> <span class="n">Rf</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
         <span class="k">try</span><span class="p">:</span>
             <span class="n">Rf</span> <span class="o">=</span> <span class="p">(</span><span class="n">R1</span> <span class="o">*</span> <span class="p">(</span><span class="n">Vout</span> <span class="o">-</span> <span class="p">(</span><span class="n">Rg</span> <span class="o">*</span> <span class="n">V2</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="n">R2</span> <span class="o">+</span> <span class="n">Rg</span><span class="p">)))</span> <span class="o">/</span> <span class="p">((</span><span class="n">Rg</span> <span class="o">*</span> <span class="n">V2</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="n">R2</span> <span class="o">+</span> <span class="n">Rg</span><span class="p">)</span> <span class="o">-</span> <span class="n">V1</span><span class="p">)</span>
-        <span class="k">except</span> <span class="ne">ZeroDivisionError</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Invalid arguments, results in division by zero error"</span><span class="p">)</span>
+        <span class="k">except</span> <span class="ne">ZeroDivisionError</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Invalid arguments, results in division by zero error"</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">exc</span>
         <span class="k">return</span> <span class="n">Rf</span>
 
     <span class="k">if</span> <span class="n">Rg</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
         <span class="k">try</span><span class="p">:</span>
             <span class="n">Rg</span> <span class="o">=</span> <span class="p">(</span><span class="n">R2</span> <span class="o">*</span> <span class="p">(</span><span class="n">R1</span> <span class="o">*</span> <span class="n">Vout</span> <span class="o">+</span> <span class="n">V1</span> <span class="o">*</span> <span class="n">Rf</span><span class="p">))</span> <span class="o">/</span> <span class="p">(</span><span class="n">V2</span> <span class="o">*</span> <span class="p">(</span><span class="n">R1</span> <span class="o">+</span> <span class="n">Rf</span><span class="p">)</span> <span class="o">-</span> <span class="n">Vout</span> <span class="o">*</span> <span class="n">R1</span> <span class="o">-</span> <span class="n">V1</span> <span class="o">*</span> <span class="n">Rf</span><span class="p">)</span>
-        <span class="k">except</span> <span class="ne">ZeroDivisionError</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Invalid arguments, results in division by zero error"</span><span class="p">)</span>
-        <span class="k">return</span> <span class="n">Rg</span></div>
+        <span class="k">except</span> <span class="ne">ZeroDivisionError</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Invalid arguments, results in division by zero error"</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">exc</span>
+        <span class="k">return</span> <span class="n">Rg</span>
+
+    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Exactly one input should be None"</span><span class="p">)</span></div>
 
 
 
@@ -678,6 +683,7 @@
 <span class="sd">    .. math:: V_{out}=-R_f(\\frac{V_1}{R_1}+\\frac{V_2}{R_2}\\ldots \\frac{V_n}{R_n})</span>
 
 <span class="sd">    .. image:: https://www.basictables.com/media/inverting-summing-opamp-circuit.png</span>
+
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; from electricpy.opamp import inverting_summing</span>
@@ -708,7 +714,7 @@
     <span class="n">input_list</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">inputs</span><span class="p">)</span>
 
     <span class="c1"># Check if exactly one input is None</span>
-    <span class="k">if</span> <span class="p">([</span><span class="n">Vout</span><span class="p">,</span> <span class="n">Rf</span><span class="p">]</span> <span class="o">+</span> <span class="n">input_list</span><span class="p">)</span><span class="o">.</span><span class="n">count</span><span class="p">(</span><span class="kc">None</span><span class="p">)</span> <span class="o">!=</span> <span class="mi">1</span><span class="p">:</span>
+    <span class="k">if</span> <span class="p">([</span><span class="n">Vout</span><span class="p">,</span> <span class="n">Rf</span><span class="p">,</span> <span class="o">*</span><span class="n">input_list</span><span class="p">])</span><span class="o">.</span><span class="n">count</span><span class="p">(</span><span class="kc">None</span><span class="p">)</span> <span class="o">!=</span> <span class="mi">1</span><span class="p">:</span>
         <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Exactly one input should be None"</span><span class="p">)</span>
 
     <span class="c1"># Check that each input has 2 values</span>
@@ -728,8 +734,8 @@
             <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">input_list</span><span class="p">),</span> <span class="mi">2</span><span class="p">):</span>
                 <span class="n">Vn_over_Rn</span> <span class="o">+=</span> <span class="n">inputs</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">/</span> <span class="n">inputs</span><span class="p">[</span><span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]</span>
             <span class="n">Vout</span> <span class="o">=</span> <span class="n">Vn_over_Rn</span> <span class="o">*</span> <span class="o">-</span><span class="n">Rf</span>
-        <span class="k">except</span> <span class="ne">ZeroDivisionError</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Input resistances should be non-zero"</span><span class="p">)</span>
+        <span class="k">except</span> <span class="ne">ZeroDivisionError</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Input resistances should be non-zero"</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">exc</span>
         <span class="k">return</span> <span class="n">Vout</span>
 
     <span class="k">if</span> <span class="n">Rf</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
@@ -738,8 +744,8 @@
             <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">input_list</span><span class="p">),</span> <span class="mi">2</span><span class="p">):</span>
                 <span class="n">Vn_over_Rn</span> <span class="o">+=</span> <span class="n">inputs</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">/</span> <span class="n">inputs</span><span class="p">[</span><span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]</span>
             <span class="n">Rf</span> <span class="o">=</span> <span class="o">-</span><span class="n">Vout</span> <span class="o">/</span> <span class="n">Vn_over_Rn</span>
-        <span class="k">except</span> <span class="ne">ZeroDivisionError</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Invalid arguments, results in division by zero error"</span><span class="p">)</span>
+        <span class="k">except</span> <span class="ne">ZeroDivisionError</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Invalid arguments, results in division by zero error"</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">exc</span>
         <span class="k">return</span> <span class="n">Rf</span>
 
     <span class="n">none_index</span> <span class="o">=</span> <span class="n">input_list</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="kc">None</span><span class="p">)</span>
@@ -751,26 +757,25 @@
             <span class="c1"># Vn_over_Rn refers to all Vn/Rn except the pair that has a None value</span>
             <span class="n">Vn_over_Rn</span> <span class="o">=</span> <span class="mi">0</span>
             <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">input_list</span><span class="p">),</span> <span class="mi">2</span><span class="p">):</span>
-                <span class="k">if</span> <span class="n">i</span> <span class="o">!=</span> <span class="n">none_index</span> <span class="ow">and</span> <span class="n">i</span> <span class="o">!=</span> <span class="n">none_index</span> <span class="o">+</span> <span class="mi">1</span><span class="p">:</span>
+                <span class="k">if</span> <span class="n">i</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="n">none_index</span><span class="p">,</span> <span class="n">none_index</span> <span class="o">+</span> <span class="mi">1</span><span class="p">):</span>
                     <span class="n">Vn_over_Rn</span> <span class="o">+=</span> <span class="n">input_list</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">/</span> <span class="n">input_list</span><span class="p">[</span><span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]</span>
             <span class="n">V1</span> <span class="o">=</span> <span class="n">R1</span> <span class="o">*</span> <span class="p">(</span><span class="o">-</span><span class="p">(</span><span class="n">Vout</span> <span class="o">/</span> <span class="n">Rf</span><span class="p">)</span> <span class="o">-</span> <span class="n">Vn_over_Rn</span><span class="p">)</span>
-        <span class="k">except</span> <span class="ne">ZeroDivisionError</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Invalid arguments, results in division by zero error"</span><span class="p">)</span>
+        <span class="k">except</span> <span class="ne">ZeroDivisionError</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Invalid arguments, results in division by zero error"</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">exc</span>
         <span class="k">return</span> <span class="n">V1</span>
 
-    <span class="k">if</span> <span class="n">none_index</span> <span class="o">%</span> <span class="mi">2</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
-        <span class="c1"># V1 is the corresponding voltage of the missing resistance</span>
-        <span class="n">V1</span> <span class="o">=</span> <span class="n">inputs</span><span class="p">[</span><span class="n">none_index</span> <span class="o">-</span> <span class="mi">1</span><span class="p">]</span>
-        <span class="k">try</span><span class="p">:</span>
-            <span class="c1"># Vn_over_Rn refers to all Vn/Rn except the pair that has a None value</span>
-            <span class="n">Vn_over_Rn</span> <span class="o">=</span> <span class="mi">0</span>
-            <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">input_list</span><span class="p">),</span> <span class="mi">2</span><span class="p">):</span>
-                <span class="k">if</span> <span class="n">i</span> <span class="o">!=</span> <span class="n">none_index</span> <span class="ow">and</span> <span class="n">i</span> <span class="o">!=</span> <span class="n">none_index</span> <span class="o">-</span> <span class="mi">1</span><span class="p">:</span>
-                    <span class="n">Vn_over_Rn</span> <span class="o">+=</span> <span class="n">input_list</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">/</span> <span class="n">input_list</span><span class="p">[</span><span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]</span>
-            <span class="n">R1</span> <span class="o">=</span> <span class="n">V1</span> <span class="o">/</span> <span class="p">((</span><span class="o">-</span><span class="n">Vout</span> <span class="o">/</span> <span class="n">Rf</span><span class="p">)</span> <span class="o">-</span> <span class="n">Vn_over_Rn</span><span class="p">)</span>
-        <span class="k">except</span> <span class="ne">ZeroDivisionError</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Invalid arguments, results in division by zero error"</span><span class="p">)</span>
-        <span class="k">return</span> <span class="n">R1</span></div>
+    <span class="c1"># V1 is the corresponding voltage of the missing resistance</span>
+    <span class="n">V1</span> <span class="o">=</span> <span class="n">inputs</span><span class="p">[</span><span class="n">none_index</span> <span class="o">-</span> <span class="mi">1</span><span class="p">]</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="c1"># Vn_over_Rn refers to all Vn/Rn except the pair that has a None value</span>
+        <span class="n">Vn_over_Rn</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">input_list</span><span class="p">),</span> <span class="mi">2</span><span class="p">):</span>
+            <span class="k">if</span> <span class="n">i</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="n">none_index</span><span class="p">,</span> <span class="n">none_index</span> <span class="o">-</span> <span class="mi">1</span><span class="p">):</span>
+                <span class="n">Vn_over_Rn</span> <span class="o">+=</span> <span class="n">input_list</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">/</span> <span class="n">input_list</span><span class="p">[</span><span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]</span>
+        <span class="n">R1</span> <span class="o">=</span> <span class="n">V1</span> <span class="o">/</span> <span class="p">((</span><span class="o">-</span><span class="n">Vout</span> <span class="o">/</span> <span class="n">Rf</span><span class="p">)</span> <span class="o">-</span> <span class="n">Vn_over_Rn</span><span class="p">)</span>
+    <span class="k">except</span> <span class="ne">ZeroDivisionError</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Invalid arguments, results in division by zero error"</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">exc</span>
+    <span class="k">return</span> <span class="n">R1</span></div>
 
 </code></pre></div>
 
