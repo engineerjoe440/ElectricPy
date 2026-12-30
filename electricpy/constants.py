@@ -8,7 +8,6 @@ Definition of all required constants and matrices for
 ################################################################################
 
 import cmath as _c
-from enum import Enum
 
 import numpy as _np
 

@@ -16,7 +16,15 @@ authors = [
     {name = "Soham Ratnaparkhi", email = "soham.ratnaparkhi@gmail.com"},
     {name = "I Wayan Kurniawan"},
     {name = "Ankush", email = "ankush.opensource@gmail.com"},
-    {name = "Tanvir Riyad"}
+    {name = "Tanvir Riyad"},
+    {name = "Dylan Sayers"},
+    {name = "Hai Le Phu"},
+    {name = "adrianocortezz"},
+    {name = "Lucas T"},
+    {name = "Muhammad Naufal Mahdi"},
+    {name = "Mohit B."},
+    {name = "Valeriy Abramov", email = "abramov.valeriy@hotmail.com"},
+    {name = "Marcos Tulio Fermin Lopez"},
 ]
 maintainers = [
     {name = "Joe Stanley", email = "engineerjoe440@yahoo.com"}

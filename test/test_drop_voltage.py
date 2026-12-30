@@ -4,9 +4,12 @@ import math
 
 import pytest
 
-from electricpy.voltage_drop import OHM_M_TO_OHM_MM2_PER_M, CurrentType, SERVICE_TEMPERATURE_FACTOR, VoltageDrop
-
-
+from electricpy.voltage_drop import (
+    OHM_M_TO_OHM_MM2_PER_M,
+    SERVICE_TEMPERATURE_FACTOR,
+    CurrentType,
+    VoltageDrop,
+)
 
 COPPER = 1.7241e-8
 ALUMINIUM = 2.8264e-8
