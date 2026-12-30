@@ -1,3 +1,5 @@
+"""Tests for electrical machines."""
+
 import numpy as np
 import pytest
 

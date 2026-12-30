@@ -1,3 +1,7 @@
+"""Tests for operational amplifier solvers."""
+
+from typing import Callable
+
 import pytest
 
 from electricpy import opamp
@@ -84,3 +88,19 @@ def test_inverting_summing():
     assert opamp.inverting_summing(
         2, 10, 3, 10, 1, 10, Vout=-6, Rf=None
     ) == pytest.approx(10.0, abs=0.1)
+
+
+@pytest.mark.parametrize(
+    "solve",
+    [
+        lambda: opamp.non_inverting(Vin=1, Rg=0, Rf=1),
+        lambda: opamp.inverting(Vin=1, Rin=0, Rf=1),
+        lambda: opamp.differential(V1=1, V2=1, R1=0, R2=1, Rf=1, Rg=1),
+        lambda: opamp.inverting_summing(1, 0, Rf=1),
+    ],
+)
+def test_zero_division_preserves_cause(solve: Callable[[], object]) -> None:
+    """Expose the underlying division error for invalid circuits."""
+    with pytest.raises(ValueError) as error:
+        solve()
+    assert isinstance(error.value.__cause__, ZeroDivisionError)

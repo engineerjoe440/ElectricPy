@@ -1,3 +1,5 @@
+"""Tests for circle geometry."""
+
 import cmath
 import math
 
@@ -9,6 +11,8 @@ from electricpy.geometry.circle import Circle, construct
 
 
 class TestArea:
+    """Test circle area calculations."""
+
     def test_0(self):
         """Validate area scenario 0."""
         c = Circle((0, 0), 1)
@@ -27,6 +31,8 @@ class TestArea:
 
 
 class TestCircumference:
+    """Test circle circumference calculations."""
+
     def test_0(self):
         """Validate circumference scenario 0."""
         c = Circle((0, 0), 1)
@@ -45,6 +51,8 @@ class TestCircumference:
 
 
 class TestTangent:
+    """Test circle tangents."""
+
     def test_0(self):
         """Validate tangent scenario 0."""
         c = Circle((0, 0), 1)
@@ -68,6 +76,8 @@ class TestTangent:
 
 
 class TestNormal:
+    """Test circle normals."""
+
     def test_0(self):
         """Validate normal scenario 0."""
         c = Circle((0, 0), 1)

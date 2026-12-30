@@ -1,3 +1,5 @@
+"""Tests for electrical constants."""
+
 import numpy as np
 
 from electricpy import constants

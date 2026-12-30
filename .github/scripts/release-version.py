@@ -1,5 +1,7 @@
 # Release Versioning Support Script
-# Joe Stanley | 2021
+# Joe Stanley | 2021-2026
+
+"""Check the current release version."""
 
 import re
 

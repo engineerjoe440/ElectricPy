@@ -1,6 +1,6 @@
 ################################################################################
 """
-Numerical Constants for Electrical Engineering - Pi, Tau, α, etc.
+Numerical Constants for Electrical Engineering - Pi, Tau, alpha, etc.
 
 Definition of all required constants and matrices for
 *electricpy* module.

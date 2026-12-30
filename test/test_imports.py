@@ -1,3 +1,5 @@
+"""Tests for importing ElectricPy modules."""
+
 # Import ElectricPy modules just to make sure they load correctly
 
 import importlib

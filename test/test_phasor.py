@@ -1,3 +1,5 @@
+"""Tests for phasor calculations."""
+
 import numpy as np
 from numpy.testing import assert_almost_equal
 
@@ -6,6 +8,7 @@ from electricpy.phasors import phasor, phs, vectarray
 
 def test_phasor():
     """Validate phasor behavior."""
+    rng = np.random.default_rng(0)
     magnitude = 10
     # basic angles test case 0
     z1 = phasor(magnitude, 0)
@@ -21,7 +24,7 @@ def test_phasor():
     assert_almost_equal(z5, complex(0, magnitude))
 
     # z(theta) = z(theta+360) test case 1
-    theta = np.random.randint(360)
+    theta = rng.integers(360)
     assert_almost_equal(phasor(magnitude, theta), phasor(magnitude, theta + 360))
 
     # z(-theta)*z(theta) == abs(z)^2 test case 2.
@@ -35,6 +38,7 @@ def test_phasor():
     assert_almost_equal(z0, -1 * z1)
 
 class TestPhs:
+    """Test phasor angle conversion."""
 
     def test_0(self):
         """Validate phs scenario 0."""
@@ -57,6 +61,7 @@ class TestPhs:
             assert_almost_equal(x, y, decimal = 3)
 
 class TestVectarray:
+    """Test conversion to magnitude-angle arrays."""
 
     def test_0(self):
         """Validate vectarray scenario 0."""
@@ -69,13 +74,14 @@ class TestVectarray:
 
     def test_1(self):
         """Validate vectarray scenario 1."""
-        A = np.random.random(size = 16)
+        rng = np.random.default_rng(0)
+        A = rng.random(size = 16)
         B = vectarray(A)
 
         B_test = [[np.abs(x), 0] for x in A]
         np.testing.assert_array_almost_equal(B, B_test)
 
-        A = np.random.random(size = 16)*1j
+        A = rng.random(size = 16)*1j
         B = vectarray(A)
 
         B_test = [[np.abs(x), 90] for x in A]

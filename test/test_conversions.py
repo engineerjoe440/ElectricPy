@@ -1,3 +1,5 @@
+"""Tests for electrical unit conversions."""
+
 import numpy as np
 import pytest
 

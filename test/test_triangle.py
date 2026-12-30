@@ -1,3 +1,5 @@
+"""Tests for triangle geometry."""
+
 import cmath
 import math
 
@@ -8,6 +10,7 @@ from test import compare_points
 
 
 class TestCentroid:
+    """Test triangle centroids."""
 
     def test_0(self):
         """Validate centroid scenario 0."""
@@ -27,6 +30,7 @@ class TestCentroid:
 
 
 class TestInCenter:
+    """Test triangle incenters."""
 
     def test_0(self):
         """Validate in center scenario 0."""
@@ -45,6 +49,7 @@ class TestInCenter:
         assert compare_points(t.in_center(), Point(0.5, cmath.sqrt(3)/6))
 
 class TestOrthoCenter:
+    """Test triangle orthocenters."""
 
     def test_0(self):
         """Validate ortho center scenario 0."""
@@ -64,6 +69,8 @@ class TestOrthoCenter:
 
 
 class TestCircumCenter:
+    """Test triangle circumcenters."""
+
     def test_0(self):
         """Validate circum center scenario 0."""
         p1 = Point(0, 1)

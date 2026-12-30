@@ -1,3 +1,5 @@
+"""Tests for geometry calculations."""
+
 import cmath
 
 from numpy.testing import assert_array_almost_equal
@@ -7,6 +9,7 @@ from electricpy.geometry import Line, Point
 
 
 class TestDistance:
+    """Test distance calculations."""
 
     def test_0(self):
         """Validate distance scenario 0."""
@@ -37,6 +40,7 @@ class TestDistance:
         assert Geometry.distance(p1, p2) == 1
 
 class Testslope:
+    """Test slope calculations."""
 
     def test_0(self):
         """Validate slope scenario 0."""
@@ -63,6 +67,7 @@ class Testslope:
             assert True
 
 class Testsection:
+    """Test line section calculations."""
 
     def test_0(self):
         """Validate section scenario 0."""
@@ -83,6 +88,7 @@ class Testsection:
         assert_array_almost_equal(p_computed(), p_actual(), decimal=6)
 
 class Testline_equaltion:
+    """Test line equations."""
 
     def test_0(self):
         """Validate line equaltion scenario 0."""
@@ -111,6 +117,7 @@ class Testline_equaltion:
         assert Line(1, 0, -1) == Line(3, 0, -3)
 
 class Testline_distance:
+    """Test distance from a point to a line."""
 
     def test_0(self):
         """Validate line distance scenario 0."""
@@ -133,6 +140,7 @@ class Testline_distance:
         assert line.distance(p) == 3
 
 class Testfoot_perpendicular:
+    """Test perpendicular projections onto a line."""
 
     def test_0(self):
         """Validate foot perpendicular scenario 0."""
@@ -159,6 +167,7 @@ class Testfoot_perpendicular:
         assert Geometry.midpoint(p, p_image) == p_actual
 
 class TestPerpendicularBisector:
+    """Test perpendicular bisectors."""
 
     def test_0(self):
         """Validate perpendicular bisector scenario 0."""
@@ -189,6 +198,7 @@ class TestPerpendicularBisector:
         assert line == Line(0, 1, -4)
 
 class Testcolinear:
+    """Test collinearity checks."""
 
     def test_0(self):
         """Validate colinear scenario 0."""
@@ -212,6 +222,7 @@ class Testcolinear:
         assert Geometry.colinear(p1, p2, p3)
 
 class TestAngleBtwLines:
+    """Test angles between lines."""
 
     def test_0(self):
         """Validate angle btw lines scenario 0."""

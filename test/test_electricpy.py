@@ -1,3 +1,5 @@
+"""Tests for core electrical calculations."""
+
 import numpy as np
 import pytest
 from numpy.testing import assert_almost_equal
@@ -9,6 +11,7 @@ from electricpy.passive import air_core_inductance
 
 def test_bridge_impedance():
     """Validate bridge impedance behavior."""
+    rng = np.random.default_rng(0)
     # Perfectly Balanced Wheat Stone Bridge
     from electricpy import bridge_impedance
 
@@ -16,7 +19,7 @@ def test_bridge_impedance():
     z2 = complex(1, 0)
     z3 = complex(1, 0)
     z4 = complex(1, 0)
-    z5 = complex(np.random.random(), np.random.random())
+    z5 = complex(rng.random(), rng.random())
 
     zeq = bridge_impedance(z1, z2, z3, z4, z5)
 
@@ -29,7 +32,7 @@ def test_bridge_impedance():
     z2 = complex(4, 0)
     z3 = complex(8, 0)
     z4 = complex(4, 0)
-    z5 = complex(np.random.random(), np.random.random())
+    z5 = complex(rng.random(), rng.random())
 
     zeq = bridge_impedance(z1, z2, z3, z4, z5)
 
@@ -428,6 +431,7 @@ def test_tcycle():
         tcycle(ncycles=[1, 2, 3, 4], freq = [-2, -3, 4, 5])
 
 class TestPowerflow:
+    """Test power flow calculations."""
 
     def test_0(self):
         """Validate powerflow scenario 0."""
@@ -448,8 +452,10 @@ class TestPowerflow:
         assert ans == 0
 
 class TestAirCoreInductor:
+    """Test air-core inductor calculations."""
 
     def check_result(self, expected_result):
+        """Compare the calculated inductance with the expected value."""
         computed_result = air_core_inductance(self.coil_diameter, self.coil_length, self.turn)
         assert_almost_equal(computed_result, expected_result, decimal = 3)
 

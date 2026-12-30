@@ -1,3 +1,5 @@
+"""Tests for Bode plots."""
+
 import matplotlib
 import numpy as np
 import pytest

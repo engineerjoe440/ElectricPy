@@ -1,3 +1,5 @@
+"""Tests for geometry initialization."""
+
 import math
 
 import pytest

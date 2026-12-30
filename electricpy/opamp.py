@@ -6,8 +6,7 @@ Functions for Operational Amplifiers (OpAmps).
 """
 
 ################################################################################
-# TODO:
-# Add gain equations?
+# Potential enhancement: add gain equations.
 
 
 def non_inverting(Vin=None, Vout=None, Rg=None, Rf=None):
@@ -59,30 +58,32 @@ def non_inverting(Vin=None, Vout=None, Rg=None, Rf=None):
     if Vin is None:
         try:
             Vin = (Vout * Rg) / (Rg + Rf)
-        except ZeroDivisionError:
-            raise ValueError("Rg+Rf should be non-zero")
+        except ZeroDivisionError as exc:
+            raise ValueError("Rg+Rf should be non-zero") from exc
         return Vin
 
     if Vout is None:
         try:
             Vout = Vin * (Rg + Rf) / Rg
-        except ZeroDivisionError:
-            raise ValueError("Rg should be non-zero")
+        except ZeroDivisionError as exc:
+            raise ValueError("Rg should be non-zero") from exc
         return Vout
 
     if Rg is None:
         try:
             Rg = (Vin * Rf) / (Vout - Vin)
-        except ZeroDivisionError:
-            raise ValueError("Vout should not equal Vin")
+        except ZeroDivisionError as exc:
+            raise ValueError("Vout should not equal Vin") from exc
         return Rg
 
     if Rf is None:
         try:
             Rf = ((Vout * Rg) / Vin) - Rg
-        except ZeroDivisionError:
-            raise ValueError("Vin should be non-zero")
+        except ZeroDivisionError as exc:
+            raise ValueError("Vin should be non-zero") from exc
         return Rf
+
+    raise ValueError("Exactly one input should be None")
 
 
 def inverting(Vin=None, Vout=None, Rin=None, Rf=None):
@@ -134,30 +135,32 @@ def inverting(Vin=None, Vout=None, Rin=None, Rf=None):
     if Vin is None:
         try:
             Vin = -(Vout * Rin) / Rf
-        except ZeroDivisionError:
-            raise ValueError("Rf should be non-zero")
+        except ZeroDivisionError as exc:
+            raise ValueError("Rf should be non-zero") from exc
         return Vin
 
     if Vout is None:
         try:
             Vout = -(Vin * Rf) / Rin
-        except ZeroDivisionError:
-            raise ValueError("Rin should be non-zero")
+        except ZeroDivisionError as exc:
+            raise ValueError("Rin should be non-zero") from exc
         return Vout
 
     if Rin is None:
         try:
             Rin = -(Vin * Rf) / Vout
-        except ZeroDivisionError:
-            raise ValueError("Vout should be non-zero")
+        except ZeroDivisionError as exc:
+            raise ValueError("Vout should be non-zero") from exc
         return Rin
 
     if Rf is None:
         try:
             Rf = -(Vout * Rin) / Vin
-        except ZeroDivisionError:
-            raise ValueError("Vin should be non-zero")
+        except ZeroDivisionError as exc:
+            raise ValueError("Vin should be non-zero") from exc
         return Rf
+
+    raise ValueError("Exactly one input should be None")
 
 
 def differential(
@@ -229,51 +232,53 @@ def differential(
     if V1 is None:
         try:
             V1 = -Vout * (R1 / Rf) + V2 * (Rg / (R2 + Rg)) * ((R1 + Rf) / Rf)
-        except ZeroDivisionError:
-            raise ValueError("R2, Rf, Rg should be non-zero")
+        except ZeroDivisionError as exc:
+            raise ValueError("R2, Rf, Rg should be non-zero") from exc
         return V1
 
     if V2 is None:
         try:
             V2 = (Vout + V1 * (Rf / R1)) * (((R2 + Rg) / Rg) * (R1 / (R1 + Rf)))
-        except ZeroDivisionError:
-            raise ValueError("Rf should be non-zero")
+        except ZeroDivisionError as exc:
+            raise ValueError("Rf should be non-zero") from exc
         return V2
 
     if Vout is None:
         try:
             Vout = -V1 * (Rf / R1) + V2 * (Rg / (R2 + Rg)) * ((R1 + Rf) / R1)
-        except ZeroDivisionError:
-            raise ValueError("R1, Rf, Rg should be non-zero")
+        except ZeroDivisionError as exc:
+            raise ValueError("R1, Rf, Rg should be non-zero") from exc
         return Vout
 
     if R1 is None:
         try:
             R1 = (Rf * ((V2 * Rg) / (R2 + Rg) - V1)) / (Vout - (V2 * Rg) / (R2 + Rg))
-        except ZeroDivisionError:
-            raise ValueError("Invalid arguments, results in division by zero error")
+        except ZeroDivisionError as exc:
+            raise ValueError("Invalid arguments, results in division by zero error") from exc
         return R1
 
     if R2 is None:
         try:
             R2 = (V2 * Rg * (R1 + Rf)) / (R1 * (Vout + V1 * (Rf / R1))) - Rg
-        except ZeroDivisionError:
-            raise ValueError("Invalid arguments, results in division by zero error")
+        except ZeroDivisionError as exc:
+            raise ValueError("Invalid arguments, results in division by zero error") from exc
         return R2
 
     if Rf is None:
         try:
             Rf = (R1 * (Vout - (Rg * V2) / (R2 + Rg))) / ((Rg * V2) / (R2 + Rg) - V1)
-        except ZeroDivisionError:
-            raise ValueError("Invalid arguments, results in division by zero error")
+        except ZeroDivisionError as exc:
+            raise ValueError("Invalid arguments, results in division by zero error") from exc
         return Rf
 
     if Rg is None:
         try:
             Rg = (R2 * (R1 * Vout + V1 * Rf)) / (V2 * (R1 + Rf) - Vout * R1 - V1 * Rf)
-        except ZeroDivisionError:
-            raise ValueError("Invalid arguments, results in division by zero error")
+        except ZeroDivisionError as exc:
+            raise ValueError("Invalid arguments, results in division by zero error") from exc
         return Rg
+
+    raise ValueError("Exactly one input should be None")
 
 
 def inverting_summing(*inputs, Vout=None, Rf=None):
@@ -341,8 +346,8 @@ def inverting_summing(*inputs, Vout=None, Rf=None):
             for i in range(0, len(input_list), 2):
                 Vn_over_Rn += inputs[i] / inputs[i + 1]
             Vout = Vn_over_Rn * -Rf
-        except ZeroDivisionError:
-            raise ValueError("Input resistances should be non-zero")
+        except ZeroDivisionError as exc:
+            raise ValueError("Input resistances should be non-zero") from exc
         return Vout
 
     if Rf is None:
@@ -351,8 +356,8 @@ def inverting_summing(*inputs, Vout=None, Rf=None):
             for i in range(0, len(input_list), 2):
                 Vn_over_Rn += inputs[i] / inputs[i + 1]
             Rf = -Vout / Vn_over_Rn
-        except ZeroDivisionError:
-            raise ValueError("Invalid arguments, results in division by zero error")
+        except ZeroDivisionError as exc:
+            raise ValueError("Invalid arguments, results in division by zero error") from exc
         return Rf
 
     none_index = input_list.index(None)
@@ -364,23 +369,22 @@ def inverting_summing(*inputs, Vout=None, Rf=None):
             # Vn_over_Rn refers to all Vn/Rn except the pair that has a None value
             Vn_over_Rn = 0
             for i in range(0, len(input_list), 2):
-                if i != none_index and i != none_index + 1:
+                if i not in (none_index, none_index + 1):
                     Vn_over_Rn += input_list[i] / input_list[i + 1]
             V1 = R1 * (-(Vout / Rf) - Vn_over_Rn)
-        except ZeroDivisionError:
-            raise ValueError("Invalid arguments, results in division by zero error")
+        except ZeroDivisionError as exc:
+            raise ValueError("Invalid arguments, results in division by zero error") from exc
         return V1
 
-    if none_index % 2 == 1:
-        # V1 is the corresponding voltage of the missing resistance
-        V1 = inputs[none_index - 1]
-        try:
-            # Vn_over_Rn refers to all Vn/Rn except the pair that has a None value
-            Vn_over_Rn = 0
-            for i in range(0, len(input_list), 2):
-                if i != none_index and i != none_index - 1:
-                    Vn_over_Rn += input_list[i] / input_list[i + 1]
-            R1 = V1 / ((-Vout / Rf) - Vn_over_Rn)
-        except ZeroDivisionError:
-            raise ValueError("Invalid arguments, results in division by zero error")
-        return R1
+    # V1 is the corresponding voltage of the missing resistance
+    V1 = inputs[none_index - 1]
+    try:
+        # Vn_over_Rn refers to all Vn/Rn except the pair that has a None value
+        Vn_over_Rn = 0
+        for i in range(0, len(input_list), 2):
+            if i not in (none_index, none_index - 1):
+                Vn_over_Rn += input_list[i] / input_list[i + 1]
+        R1 = V1 / ((-Vout / Rf) - Vn_over_Rn)
+    except ZeroDivisionError as exc:
+        raise ValueError("Invalid arguments, results in division by zero error") from exc
+    return R1

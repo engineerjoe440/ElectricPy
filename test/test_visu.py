@@ -1,3 +1,5 @@
+"""Tests for visualization functions."""
+
 import cmath
 import math
 
@@ -5,6 +7,7 @@ from numpy.testing import assert_almost_equal
 
 
 class Test_visualization:
+    """Test electrical visualization functions."""
 
     def test_induction_motor_circle(self):
         """Validate induction motor circle behavior."""

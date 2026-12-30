@@ -1,3 +1,5 @@
+"""Tests for LaTeX output."""
+
 from electricpy import latex
 
 

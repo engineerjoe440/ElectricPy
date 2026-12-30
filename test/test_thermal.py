@@ -1,3 +1,5 @@
+"""Tests for thermal calculations."""
+
 import pytest
 
 from electricpy import thermal

@@ -1,3 +1,5 @@
+"""Tests for computation utilities."""
+
 import pytest
 
 from electricpy import compute

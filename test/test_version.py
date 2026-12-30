@@ -1,3 +1,5 @@
+"""Tests for the package version."""
+
 from electricpy import version
 
 

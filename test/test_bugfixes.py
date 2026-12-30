@@ -1,3 +1,5 @@
+"""Regression tests for previously fixed bugs."""
+
 import numpy as np
 import pytest
 
