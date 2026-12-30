@@ -1,4 +1,6 @@
-# Pytest configuration
+################################################################################
+"""Pytest configuration for ElectricPy tests."""
+################################################################################
 
 import numpy as np
 import pytest
