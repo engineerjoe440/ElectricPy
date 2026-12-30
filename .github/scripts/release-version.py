@@ -1,8 +1,12 @@
 # Release Versioning Support Script
-# Joe Stanley | 2021
+# Joe Stanley | 2021-2026
+
+"""Check the current release version."""
 
 import re
+
 import requests
+from requests.exceptions import RequestException
 
 USERNAME = 'engineerjoe440'
 REPO = 'electricpy'
@@ -10,17 +14,20 @@ REPO = 'electricpy'
 try:
     import electricpy as ep
 except ImportError:
-    import os, sys
+    import os
+    import sys
     sys.path.insert(0, os.getcwd())
     import electricpy as ep
 
-import requests
 
-response = requests.get(f"https://api.github.com/repos/{USERNAME}/{REPO}/releases/latest")
+response = requests.get(
+    f"https://api.github.com/repos/{USERNAME}/{REPO}/releases/latest"
+)
+
 try:
     latest = response.json()["name"]
     latest = re.findall(r'v\d\.\d\.\d', latest)[0]
-except Exception:
+except (RequestException, KeyError, IndexError):
     latest = '0.0.0'
 
 # Verify Version is Newer

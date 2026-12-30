@@ -2,12 +2,15 @@
 """Render images as needed using the various ElectricPy functions for docs."""
 ################################################################################
 
+import cmath
+import math
 import os
-import math, cmath
+
 import numpy as np
+from matplotlib import pyplot
+
 import electricpy as ep
 from electricpy import visu
-from matplotlib import pyplot
 
 FIGURE_DIRECTORY = os.path.join(
     os.path.dirname(os.path.abspath(__file__)), "static"
@@ -86,6 +89,31 @@ def render_convbar_example():
     x = np.array([0, 1, 1, 1, 0])
     visu.convbar(h, x)
 
+@canvas_capture("series-rlc-r5-l0.4")
+def render_series_rlc_5_ohm():
+    """Render the Series RLC Circuit's Visualization."""
+    visu.SeriesRLC(
+        resistance=5,
+        inductance=0.4,
+        capacitance=25.3e-6,
+        frequency=50
+    ).graph(lower_frequency_cut=0.1, upper_frequency_cut=100, samples=1000)
+
+@canvas_capture("series-rlc-r10-l0.5")
+def render_series_rlc_10_ohm():
+    """Render the Series RLC Circuit's Visualization."""
+    visu.SeriesRLC(
+        resistance=10,
+        inductance=0.5,
+        capacitance=25.3e-6,
+        frequency=50
+    ).graph(
+        lower_frequency_cut=0.1,
+        upper_frequency_cut=100,
+        samples=1000,
+        show_legend=True
+    )
+
 def main():
     """Run all of the Image Generators."""
     # Add function calls here as new rendering functions are added
@@ -95,6 +123,8 @@ def main():
     render_receiving_end_power_circle()
     render_receiving_power_circle()
     render_convbar_example()
+    render_series_rlc_5_ohm()
+    render_series_rlc_10_ohm()
 
 
 # Entrypoint

@@ -1,9 +1,12 @@
-from electricpy.geometry import Point
-from electricpy.geometry import Line
-import numpy as np
+"""Shared test helper utilities."""
+
 from numpy.testing import assert_almost_equal
 
+from electricpy.geometry import Line, Point
+
+
 def compare_points(p1: Point, p2: Point) -> bool:
+    """Return True when two points are approximately equal."""
     try:
         assert_almost_equal(p1.x, p2.x)
         assert_almost_equal(p1.y, p2.y)
@@ -12,6 +15,7 @@ def compare_points(p1: Point, p2: Point) -> bool:
     return True
 
 def compare_lines(l1: Line, l2: Line) -> bool:
+    """Return True when two lines are approximately equivalent."""
     try:
         assert_almost_equal(l1.a / l2.a , l1.b / l2.b)
         assert_almost_equal(l1.b / l2.b , l1.c / l2.c)
@@ -40,6 +44,4 @@ def compare_lines(l1: Line, l2: Line) -> bool:
                 return False
             except AssertionError:
                 return False
-    finally:
-        return True
-    
+    return True

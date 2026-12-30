@@ -55,6 +55,11 @@ def clatex(val, round=3, polar=True, predollar=True, postdollar=True,
     -------
     latex:      str
                 LaTeX string for the complex value.
+
+    Raises
+    ------
+    TypeError
+        If the input value is not a complex number, list, or numpy array.
     """
     # Define Interpretation Functions
     def polarstring(val, round):
@@ -69,9 +74,9 @@ def clatex(val, round=3, polar=True, predollar=True, postdollar=True,
         real = _np.around(val.real, round)  # Round
         imag = _np.around(val.imag, round)  # Round
         if imag > 0:
-            latex = str(real) + "+j" + str(imag)
+            latex = str(real) + "+\\mathrm{j}" + str(imag)
         else:
-            latex = str(real) + "-j" + str(abs(imag))
+            latex = str(real) + "-\\mathrm{j}" + str(abs(imag))
         return latex
 
     # Interpret as numpy array if simple list
@@ -116,7 +121,7 @@ def clatex(val, round=3, polar=True, predollar=True, postdollar=True,
         else:
             latex = rectstring(val, round)
     else:
-        raise ValueError("Invalid Input Type")
+        raise TypeError("Invalid Input Type")
     # Add Dollar Sign pre-post
     if double:
         dollar = r'$$'

@@ -109,11 +109,10 @@ def captransfer(t, Vs, R, Cs, Cd):
     """
     if t < 0:
         raise ValueError("Time must be greater than zero.")
-    try:
-        tau = (R * Cs * Cd) / (Cs + Cd)
-        rvolt = Vs * _np.exp(-t / tau)
-    except ZeroDivisionError:
-        raise ZeroDivisionError("Sum of Source and Destination Capacitance must be non-zero.")
+    if Cs + Cd == 0:
+        raise ValueError("Sum of Source and Destination Capacitance must be non-zero.")
+    tau = (R * Cs * Cd) / (Cs + Cd)
+    rvolt = Vs * _np.exp(-t / tau)
     vfinal = Vs * Cs / (Cs + Cd)
     return rvolt, vfinal
 
@@ -126,7 +125,7 @@ def capbacktoback(C1, C2, Lm, VLN=None, VLL=None):
     Function to calculate the maximum current and the
     frequency of the inrush current of two capacitors
     connected in parallel when one (energized) capacitor
-    is switched into another (non-engergized) capacitor.
+    is switched into another (non-energized) capacitor.
 
     .. note:: This formula is only valid for three-phase systems.
 
@@ -149,6 +148,10 @@ def capbacktoback(C1, C2, Lm, VLN=None, VLL=None):
     ifreq:      float
                 Transient current frequency
     """
+    if VLL is None and VLN is None:
+        raise ValueError("Must provide either VLN or VLL.")
+    if VLL is None:
+        VLL = _np.sqrt(3) * VLN
     # Evaluate Max Current
     imax = _np.sqrt(2 / 3) * VLL * _np.sqrt((C1 * C2) / ((C1 + C2) * Lm))
     # Evaluate Inrush Current Frequency
@@ -214,9 +217,7 @@ def capenergy(C, V):
 
 # Define Capacitor Voltage Discharge Function
 def loadedvcapdischarge(t, vo, C, P):
-    # noqa: D401    "Loaded" is a valid word for this docstring
-    r"""
-    Loaded Capacitor Discharge Formula.
+    r"""Calculate the voltage of a loaded discharging capacitor.
 
     Returns the voltage of a discharging capacitor after time (t -
     seconds) given initial voltage (vo - volts), capacitor size
@@ -273,6 +274,9 @@ def timedischarge(Vinit, Vmin, C, P, dt=1e-3, RMS=True, Eremain=False):
     -------
     Returns time to discharge from Vinit to Vmin in seconds.
     May also return remaining energy in capacitor if Eremain=True
+
+    If the initial peak voltage is already below Vmin, returns zero
+    elapsed time and, if requested, the initial stored energy.
     """
     t = 0  # start at time t=0
     if RMS:
@@ -280,6 +284,10 @@ def timedischarge(Vinit, Vmin, C, P, dt=1e-3, RMS=True, Eremain=False):
     else:
         vo = Vinit
     vc = loadedvcapdischarge(t, vo, C, P)  # set initial cap voltage
+    if vc < Vmin:
+        if Eremain:
+            return 0, capenergy(C, vc)
+        return 0
     while vc >= Vmin:
         t = t + dt  # increment the time
         vcp = vc  # save previous voltage
@@ -287,8 +295,7 @@ def timedischarge(Vinit, Vmin, C, P, dt=1e-3, RMS=True, Eremain=False):
     if Eremain:
         E = capenergy(C, vcp)  # calc. energy
         return t - dt, E
-    else:
-        return t - dt
+    return t - dt
 
 
 # Define Rectifier Capacitor Calculator
@@ -441,6 +448,83 @@ def air_core_inductance(d: float, coil_l: float, n: int):
     return k1 / k2
 
 
+def air_core_required_length(d: float, L: float, n: int):
+    r"""
+    Compute Required Length of Air Core Inductor.
+
+    .. math:: l = \frac{1000 d^2 n^2 - 457418 d L}{1016127 L}
+
+    Parameters
+    ----------
+    d:      float
+            Coil diameter, measured in meters
+    L:      float
+            Inductance of air core inductor in Henry's (H)
+    n:      int
+            Number of inductor turns
+
+    Returns
+    -------
+    float   Coil length, measured in meters
+    """
+    k1 = (1000 * d ** 2 * n ** 2) - (457418 * d * L)
+    k2 = 1016127 * L
+    return k1 / k2
+
+
+def air_core_required_diameter(coil_l: float, L: float, n: int):
+    r"""
+    Compute Diameter of Air Core Inductor.
+
+    .. math:: 1000 n^2 d^2 - 457418 L d - 1016127 L l = 0
+
+    The diameter is obtained by solving the quadratic equation above.
+
+    Parameters
+    ----------
+    coil_l: float
+            Coil length, measured in meters
+    L:      float
+            Inductance of air core inductor in Henry's (H)
+    n:      int
+            Number of inductor turns
+
+    Returns
+    -------
+    float   Coil diameter, measured in meters
+    """
+    a = 1000 * n ** 2
+    b = -457418 * L
+    c = -1016127 * L * coil_l
+    disc = b ** 2 - 4 * a * c
+    d = (-b + _np.sqrt(disc)) / (2 * a)
+    return d
+
+
+def air_core_required_num_turns(d: float, coil_l: float, L: float):
+    r"""
+    Compute Required Number of Turns of Air Core Inductor.
+
+    .. math:: n = \sqrt{\frac{L(1016127 l + 457418 d)}{1000 d^2}}
+
+    Parameters
+    ----------
+    d:      float
+            Coil diameter, measured in meters
+    coil_l: float
+            Coil length, measured in meters
+    L:      float
+            Inductance of air core inductor in Henry's (H)
+
+    Returns
+    -------
+    float   Number of inductor turns
+    """
+    k1 = L * ((1016127 * coil_l) + (457418 * d))
+    k2 = 1000 * d ** 2
+    return _np.sqrt(k1 / k2)
+
+
 def inductive_voltdiv(Vin=None, Vout=None, L1=None, L2=None, find=''):
     r"""
     Inductive voltage divider.
@@ -502,13 +586,12 @@ def inductive_voltdiv(Vin=None, Vout=None, L1=None, L2=None, find=''):
 
     if find == 'vin':
         return Vin
-    elif find == 'vout':
+    if find == 'vout':
         return Vout
-    elif find == 'l1':
+    if find == 'l1':
         return L1
-    elif find == 'l2':
+    if find == 'l2':
         return L2
-    else:
-        return Vin, Vout, L1, L2
+    return Vin, Vout, L1, L2
 
 # END

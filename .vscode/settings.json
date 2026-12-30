@@ -1,16 +1,22 @@
 {
-    "python.linting.pylintEnabled": false,
-    "python.linting.enabled": true,
-    "python.linting.pydocstyleEnabled": true,
-    "python.linting.ignorePatterns": [
-        "test/test_*.py",
-        "test/__init__.py",
-        "script.py",
-    ],
     "editor.rulers": [
     80, 120
     ],
-    "restructuredtext.linter.disabled": true,
+    "cSpell.words": [
+        "electricpy",
+        "epmath",
+        "fsolve",
+        "matplotlib",
+        "parallelz",
+        "phasor",
+        "phasorlist",
+        "phasorplot",
+        "phasors",
+        "powerset",
+        "pyplot",
+        "scipy",
+        "visu"
+    ],
     "python.testing.pytestArgs": [
         "-m",
         "test"
@@ -23,6 +29,12 @@
     "python.testing.unittestEnabled": false,
     "python.testing.pytestEnabled": true,
     "python.testing.cwd": "${workspaceRoot}",
-    "python.formatting.provider": "autopep8",
-    "autoDocstring.docstringFormat": "numpy"
+    "markdownlint.config": {
+        "MD033": {
+            "allowed_elements": [
+                "a",
+                "img"
+            ]
+        }
+    }
 }

@@ -1,14 +1,15 @@
 ################################################################################
 """
-Numerical Constants for Electrical Engineering - Pi, Tau, α, etc.
+Numerical Constants for Electrical Engineering - Pi, Tau, alpha, etc.
 
-Defenition of all required constants and matricies for
+Definition of all required constants and matrices for
 *electricpy* module.
 """
 ################################################################################
 
-import numpy as _np
 import cmath as _c
+
+import numpy as _np
 
 # Define Electrical Engineering Constants
 pi = _np.pi  #: PI Constant 3.14159...
@@ -49,17 +50,24 @@ Cxyz = _np.array([
     [-1 / _np.sqrt(6), -1 / _np.sqrt(2), 1 / _np.sqrt(3)]
 ])
 # Define Park Components Matricies
-_rad = lambda th: _np.radians(th)
-_Pdq0_im = lambda th: _np.sqrt(2 / 3) * _np.array([
-    [_np.cos(_rad(th)), _np.cos(_rad(th) - 2 * pi / 3), _np.cos(_rad(th) + 2 * pi / 3)],
-    [-_np.sin(_rad(th)), -_np.sin(_rad(th) - 2 * pi / 3), -_np.sin(_rad(th) + 2 * pi / 3)],
-    [_np.sqrt(2) / 2, _np.sqrt(2) / 2, _np.sqrt(2) / 2]
-])
-_Pabc_im = lambda th: _np.sqrt(2 / 3) * _np.array([
-    [_np.cos(_rad(th)), -_np.sin(_rad(th)), _np.sqrt(2) / 2],
-    [_np.cos(_rad(th) - 2 * pi / 3), -_np.sin(_rad(th) - 2 * pi / 3), _np.sqrt(2) / 2],
-    [_np.cos(_rad(th) + 2 * pi / 3), -_np.sin(_rad(th) + 2 * pi / 3), _np.sqrt(2) / 2]
-])
+def _rad(th):
+    return _np.radians(th)
+
+
+def _Pdq0_im(th):
+    return _np.sqrt(2 / 3) * _np.array([
+        [_np.cos(_rad(th)), _np.cos(_rad(th) - 2 * pi / 3), _np.cos(_rad(th) + 2 * pi / 3)],
+        [-_np.sin(_rad(th)), -_np.sin(_rad(th) - 2 * pi / 3), -_np.sin(_rad(th) + 2 * pi / 3)],
+        [_np.sqrt(2) / 2, _np.sqrt(2) / 2, _np.sqrt(2) / 2]
+    ])
+
+
+def _Pabc_im(th):
+    return _np.sqrt(2 / 3) * _np.array([
+        [_np.cos(_rad(th)), -_np.sin(_rad(th)), _np.sqrt(2) / 2],
+        [_np.cos(_rad(th) - 2 * pi / 3), -_np.sin(_rad(th) - 2 * pi / 3), _np.sqrt(2) / 2],
+        [_np.cos(_rad(th) + 2 * pi / 3), -_np.sin(_rad(th) + 2 * pi / 3), _np.sqrt(2) / 2]
+    ])
 Pdq0 = 2 / 3 * _np.array([[0, -_np.sqrt(3 / 2), _np.sqrt(3 / 2)],
                           [1, -1 / 2, -1 / 2],
                           [1 / 2, 1 / 2, 1 / 2]])
@@ -242,5 +250,30 @@ RHO_VALUES = {
     'SAND': 1E9,
     'SANDSTONE': 1E9,
 }
+
+# Standard conductor sections [mm^2] (IEC 60228).
+STANDARD_SECTIONS = (
+    1.5, 2.5, 4, 6, 10, 16, 25, 35, 50, 70, 95, 120, 150, 185, 240, 300,
+    400, 500, 630,
+)
+
+# Reactance per metre used when nothing else is known [ohm/m] (0.08 mohm/m).
+DEFAULT_REACTANCE = 0.08e-3
+
+# Maximum voltage drop [%] between the origin of the installation and any
+# load point (IEC 60364-5-52, table G.52.1).
+MAX_DROP_PERCENT = {
+    "public_lighting": 3.0,
+    "public_other": 5.0,
+    "private_lighting": 6.0,
+    "private_other": 8.0,
+}
+
+# 1 ohm.m = 1 ohm.m^2/m = 1e6 ohm.mm^2/m
+OHM_M_TO_OHM_MM2_PER_M = 1e6
+
+# Ratio between the resistivity at normal service temperature and the
+# resistivity at 20 degrees C (IEC 60364-5-52, Annex G).
+SERVICE_TEMPERATURE_FACTOR = 1.25
 
 # END OF FILE

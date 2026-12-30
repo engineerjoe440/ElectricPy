@@ -1,10 +1,14 @@
+"""Tests for phasor calculations."""
+
 import numpy as np
-from electricpy.phasors import phs
-from electricpy.phasors import phasor
-from electricpy.phasors import vectarray
 from numpy.testing import assert_almost_equal
 
+from electricpy.phasors import phasor, phs, vectarray
+
+
 def test_phasor():
+    """Validate phasor behavior."""
+    rng = np.random.default_rng(0)
     magnitude = 10
     # basic angles test case 0
     z1 = phasor(magnitude, 0)
@@ -20,7 +24,7 @@ def test_phasor():
     assert_almost_equal(z5, complex(0, magnitude))
 
     # z(theta) = z(theta+360) test case 1
-    theta = np.random.randint(360)
+    theta = rng.integers(360)
     assert_almost_equal(phasor(magnitude, theta), phasor(magnitude, theta + 360))
 
     # z(-theta)*z(theta) == abs(z)^2 test case 2.
@@ -33,9 +37,11 @@ def test_phasor():
     z1 = phasor(magnitude, 180 + theta)
     assert_almost_equal(z0, -1 * z1)
 
-class TestPhs():
+class TestPhs:
+    """Test phasor angle conversion."""
 
     def test_0(self):
+        """Validate phs scenario 0."""
         inputs = [0, 90, 180, 270, 360]
 
         outputs = [phs(x) for x in inputs]
@@ -45,6 +51,7 @@ class TestPhs():
             assert_almost_equal(x, y)
 
     def test_1(self):
+        """Validate phs scenario 1."""
         inputs = [30, 45, 60, 135]
 
         outputs = [phs(x) for x in inputs]
@@ -53,10 +60,11 @@ class TestPhs():
         for x,y in zip(outputs, actual_outputs):
             assert_almost_equal(x, y, decimal = 3)
 
-class TestVectarray():
+class TestVectarray:
+    """Test conversion to magnitude-angle arrays."""
 
     def test_0(self):
-
+        """Validate vectarray scenario 0."""
         A = [2+3j, 4+5j, 6+7j, 8+9j]
         B = vectarray(A)
 
@@ -65,14 +73,15 @@ class TestVectarray():
         np.testing.assert_array_almost_equal(B, B_test)
 
     def test_1(self):
-
-        A = np.random.random(size = 16)
+        """Validate vectarray scenario 1."""
+        rng = np.random.default_rng(0)
+        A = rng.random(size = 16)
         B = vectarray(A)
 
         B_test = [[np.abs(x), 0] for x in A]
         np.testing.assert_array_almost_equal(B, B_test)
 
-        A = np.random.random(size = 16)*1j
+        A = rng.random(size = 16)*1j
         B = vectarray(A)
 
         B_test = [[np.abs(x), 90] for x in A]
